@@ -180,18 +180,11 @@
 
         <!-- Subjects View -->
         <section id="subjects-section" aria-label="Daftar Mata Pelajaran" class="hidden flex-1 flex-col">
-            <div class="flex items-center justify-between gap-2 sm:gap-4 mb-5 sm:mb-6">
-                <button type="button" id="back-button" class="group inline-flex items-center gap-2 sm:gap-2.5 pl-1.5 pr-3.5 sm:pl-2 sm:pr-4 py-1.5 rounded-full bg-slate-800/50 border border-white/10 text-slate-200 text-xs sm:text-sm font-medium backdrop-blur-md shadow-sm transition-all duration-300 hover:bg-slate-800/90 hover:text-white hover:border-white/25 hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)] active:scale-95 cursor-pointer shrink-0">
-                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-200 transition-all duration-300 group-hover:bg-gradient-brand group-hover:text-white group-hover:-translate-x-0.5">
-                        <i class="ph-bold ph-arrow-left text-xs sm:text-sm"></i>
-                    </span>
-                    <span class="sm:hidden">Kembali</span>
-                    <span class="hidden sm:inline">Kembali ke Pilihan Jenjang</span>
+            <div class="flex items-center mb-5 sm:mb-6">
+                <button type="button" id="back-button" class="group inline-flex items-center gap-2 py-1 text-slate-400 text-sm font-medium transition-colors duration-200 hover:text-white cursor-pointer">
+                    <i class="ph-bold ph-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i>
+                    <span>Kembali ke Pilihan Jenjang</span>
                 </button>
-                <div class="flex items-center justify-end gap-1.5 sm:gap-2.5 min-w-0">
-                    <span id="active-level-badge" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border truncate"></span>
-                    <span id="subject-count" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-white/5 text-slate-300 border border-white/10 shrink-0"></span>
-                </div>
             </div>
 
             <!-- Subjects Grid (rendered dynamically by script.js) -->

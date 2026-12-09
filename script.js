@@ -73,8 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const backButton = document.getElementById('back-button');
     const headerSubtitle = document.getElementById('header-subtitle');
     const headerDescription = document.getElementById('header-description');
-    const activeLevelBadge = document.getElementById('active-level-badge');
-    const subjectCount = document.getElementById('subject-count');
     const toastEl = document.getElementById('toast');
     const toastMessageEl = document.getElementById('toast-message');
 
@@ -173,19 +171,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return card;
     }
 
-    /** Mengisi badge responsif (ringkas di HP, lengkap di layar lebih lebar). */
-    function setResponsiveBadgeText(element, mobileText, desktopText) {
-        const mobileSpan = document.createElement('span');
-        mobileSpan.className = 'sm:hidden';
-        mobileSpan.textContent = mobileText;
-
-        const desktopSpan = document.createElement('span');
-        desktopSpan.className = 'hidden sm:inline';
-        desktopSpan.textContent = desktopText;
-
-        element.replaceChildren(mobileSpan, desktopSpan);
-    }
-
     /** Menampilkan halaman pilihan jenjang awal. */
     function showLevelSelection(updateHash = true) {
         subjectsSection.classList.add('hidden');
@@ -220,15 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
         headerSubtitle.textContent = level.subtitle;
         headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
         headerDescription.textContent = 'Pilih mata pelajaran di bawah ini untuk memulai ujian.';
-
-        const backIconCircle = backButton.querySelector('span');
-        if (backIconCircle) {
-            backIconCircle.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-200 transition-all duration-300 ${level.theme.iconHoverBg} group-hover:text-white group-hover:-translate-x-0.5`;
-        }
-
-        setResponsiveBadgeText(activeLevelBadge, level.shortBadgeText, level.badgeText);
-        activeLevelBadge.className = `px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border truncate ${level.theme.badgeClass}`;
-        setResponsiveBadgeText(subjectCount, `${level.subjects.length} Mapel`, `${level.subjects.length} Mata Pelajaran`);
 
         subjectsGrid.replaceChildren(
             ...level.subjects.map((subject) => createSubjectCard(subject, level))
