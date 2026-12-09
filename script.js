@@ -1,24 +1,250 @@
+/**
+ * Konfigurasi data jenjang dan mata pelajaran Portal UAS Darul Ulum 2026.
+ * Untuk mengaktifkan link ujian SMK, ganti nilai `url: '#'` dengan tautan Google Forms yang sesuai.
+ */
+const PORTAL_DATA = {
+    smp: {
+        name: 'SMPS Plus Darul Ulum',
+        subtitle: 'SMPS Plus Darul Ulum 2026',
+        badgeText: 'Jenjang: SMPS Plus Darul Ulum',
+        theme: {
+            accentText: 'text-brand',
+            hoverText: 'group-hover:text-brand',
+            hoverBorder: 'hover:border-brand/40',
+            hoverShadow: 'hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(16,185,129,0.2)]',
+            iconHoverBg: 'group-hover:bg-gradient-brand',
+            badgeClass: 'bg-brand/10 text-brand border-brand/20',
+            subtitleClass: 'text-brand',
+        },
+        subjects: [
+            { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: 'https://forms.gle/PomFUfN23CPFqtqb8' },
+            { name: 'TIK', icon: 'ph-desktop', url: 'https://forms.gle/sP575hCz1T9qrHxb8' },
+            { name: 'IPA', icon: 'ph-flask', url: 'https://forms.gle/eL1DpLVgP3Pq7AkPA' },
+            { name: 'PRAKARYA', icon: 'ph-palette', url: 'https://forms.gle/EYQieRvJd4gK4bUt8' },
+            { name: 'B. INGGRIS', icon: 'ph-translate', url: 'https://forms.gle/mcfZiTfQknK7gCTq6' },
+            { name: 'MATEMATIKA', icon: 'ph-calculator', url: 'https://forms.gle/krq8QE8DEooVzxhR8' },
+            { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: 'https://forms.gle/cJ5ARVPurMQo8ppF7' },
+            { name: 'B. MADURA', icon: 'ph-chats', url: 'https://forms.gle/CDTSoUpp61kLY7Jh7' },
+            { name: 'PKN', icon: 'ph-scales', url: 'https://forms.gle/pZYW5Kc4YF5HiJESA' },
+            { name: 'FIQIH', icon: 'ph-book-bookmark', url: 'https://forms.gle/u4aPLXSQ7kNuLe7B9' },
+            { name: 'AQOID', icon: 'ph-hands-praying', url: 'https://forms.gle/VY1S98UU49SxN7n47' },
+        ],
+    },
+    smk: {
+        name: 'SMK Darul Ulum',
+        subtitle: 'SMK Darul Ulum 2026',
+        badgeText: 'Jenjang: SMK Darul Ulum',
+        theme: {
+            accentText: 'text-brand-secondary',
+            hoverText: 'group-hover:text-brand-secondary',
+            hoverBorder: 'hover:border-brand-secondary/40',
+            hoverShadow: 'hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(59,130,246,0.25)]',
+            iconHoverBg: 'group-hover:bg-gradient-smk',
+            badgeClass: 'bg-brand-secondary/10 text-brand-secondary border-brand-secondary/20',
+            subtitleClass: 'text-brand-secondary',
+        },
+        subjects: [
+            { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: '#' },
+            { name: 'TIK', icon: 'ph-desktop', url: '#' },
+            { name: 'IPA', icon: 'ph-flask', url: '#' },
+            { name: 'PRAKARYA', icon: 'ph-palette', url: '#' },
+            { name: 'B. INGGRIS', icon: 'ph-translate', url: '#' },
+            { name: 'MATEMATIKA', icon: 'ph-calculator', url: '#' },
+            { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: '#' },
+            { name: 'PKN', icon: 'ph-scales', url: '#' },
+        ],
+    },
+};
+
+const DEFAULT_HEADER = {
+    title: 'Portal UAS Darul Ulum 2026',
+    subtitle: 'SMK & SMPS Plus Darul Ulum 2026',
+    description: 'Pilih jenjang pendidikan Anda di bawah ini untuk memulai ujian.',
+    subtitleClass: 'text-brand',
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-    const cards = document.querySelectorAll('.card');
-    
-    // Staggered animation for cards
-    cards.forEach((card, index) => {
-        // Add a slight delay based on the index to create a wave fade-in effect
-        card.style.animationDelay = `${index * 0.08}s`;
-        card.classList.add('animate-in');
+    const levelSelection = document.getElementById('level-selection');
+    const levelGrid = document.getElementById('level-grid');
+    const subjectsSection = document.getElementById('subjects-section');
+    const subjectsGrid = document.getElementById('subjects-grid');
+    const backButton = document.getElementById('back-button');
+    const headerSubtitle = document.getElementById('header-subtitle');
+    const headerDescription = document.getElementById('header-description');
+    const activeLevelBadge = document.getElementById('active-level-badge');
+    const subjectCount = document.getElementById('subject-count');
+    const toastEl = document.getElementById('toast');
+    const toastMessageEl = document.getElementById('toast-message');
+
+    let toastTimer = null;
+
+    /** Menampilkan notifikasi singkat saat tautan ujian belum tersedia. */
+    function showToast(message) {
+        toastMessageEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toastEl.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 3000);
+    }
+
+    /** Memicu ulang animasi fade-up berurutan pada kartu di dalam container. */
+    function animateCards(container) {
+        const cards = container.querySelectorAll('.card');
+        cards.forEach((card, index) => {
+            card.classList.remove('animate-in');
+            void card.offsetWidth;
+            card.style.animationDelay = `${index * 0.08}s`;
+            card.classList.add('animate-in');
+        });
+    }
+
+    /** Memasang efek cahaya interaktif mengikuti posisi kursor pada container kartu. */
+    function attachGlowEffect(container) {
+        container.addEventListener('mousemove', (e) => {
+            const cards = container.querySelectorAll('.card');
+            for (const card of cards) {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            }
+        });
+    }
+
+    /** Membangun elemen kartu mata pelajaran. */
+    function createSubjectCard(subject, level) {
+        const { theme } = level;
+        const isPlaceholder = !subject.url || subject.url === '#';
+
+        const card = document.createElement('a');
+        card.href = isPlaceholder ? '#belum-tersedia' : subject.url;
+        if (!isPlaceholder) {
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+        }
+
+        card.className = [
+            'card group flex items-center gap-5 p-6 rounded-2xl bg-slate-800/40 border border-white/10',
+            'backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300',
+            'hover:bg-slate-800/70 hover:-translate-y-1 relative overflow-hidden card-glow',
+            theme.hoverBorder,
+            theme.hoverShadow,
+        ].join(' ');
+
+        const iconBox = document.createElement('div');
+        iconBox.className = [
+            'w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-3xl',
+            'transition-all duration-300 relative z-10 group-hover:text-white group-hover:scale-110 group-hover:rotate-[5deg]',
+            theme.accentText,
+            theme.iconHoverBg,
+        ].join(' ');
+
+        const icon = document.createElement('i');
+        icon.className = `ph-duotone ${subject.icon}`;
+        iconBox.appendChild(icon);
+
+        const content = document.createElement('div');
+        content.className = 'flex-1 relative z-10';
+
+        const title = document.createElement('h3');
+        title.className = `font-heading text-slate-50 text-lg font-semibold mb-1 transition-colors duration-300 ${theme.hoverText}`;
+        title.textContent = subject.name;
+
+        const actionLabel = document.createElement('span');
+        actionLabel.className = 'text-slate-400 text-sm flex items-center gap-1.5 font-medium transition-colors duration-300 group-hover:text-slate-50';
+
+        if (isPlaceholder) {
+            actionLabel.innerHTML = 'Link Segera Hadir <i class="ph-bold ph-clock"></i>';
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast(`Link ujian ${subject.name} (${level.name}) belum tersedia.`);
+            });
+        } else {
+            actionLabel.innerHTML = 'Mulai Ujian <i class="ph-bold ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>';
+        }
+
+        content.append(title, actionLabel);
+        card.append(iconBox, content);
+        return card;
+    }
+
+    /** Menampilkan halaman pilihan jenjang awal. */
+    function showLevelSelection(updateHash = true) {
+        subjectsSection.classList.add('hidden');
+        subjectsSection.classList.remove('flex');
+        levelSelection.classList.remove('hidden');
+
+        document.title = DEFAULT_HEADER.title;
+        headerSubtitle.textContent = DEFAULT_HEADER.subtitle;
+        headerSubtitle.className = `font-heading text-xl md:text-2xl font-medium ${DEFAULT_HEADER.subtitleClass} mb-4 tracking-wide`;
+        headerDescription.textContent = DEFAULT_HEADER.description;
+
+        if (updateHash && window.location.hash) {
+            history.pushState(null, '', window.location.pathname + window.location.search);
+        }
+
+        animateCards(levelGrid);
+    }
+
+    /** Menampilkan daftar mata pelajaran sesuai jenjang yang dipilih. */
+    function showSubjects(levelKey, updateHash = true) {
+        const level = PORTAL_DATA[levelKey];
+        if (!level) {
+            showLevelSelection(false);
+            return;
+        }
+
+        levelSelection.classList.add('hidden');
+        subjectsSection.classList.remove('hidden');
+        subjectsSection.classList.add('flex');
+
+        document.title = `Portal UAS ${level.subtitle}`;
+        headerSubtitle.textContent = level.subtitle;
+        headerSubtitle.className = `font-heading text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-4 tracking-wide`;
+        headerDescription.textContent = 'Pilih mata pelajaran di bawah ini untuk memulai ujian.';
+
+        activeLevelBadge.textContent = level.badgeText;
+        activeLevelBadge.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold border ${level.theme.badgeClass}`;
+        subjectCount.textContent = `${level.subjects.length} Mata Pelajaran`;
+
+        subjectsGrid.replaceChildren(
+            ...level.subjects.map((subject) => createSubjectCard(subject, level))
+        );
+
+        if (updateHash && window.location.hash !== `#${levelKey}`) {
+            history.pushState(null, '', `#${levelKey}`);
+        }
+
+        animateCards(subjectsGrid);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /** Menentukan tampilan awal atau saat tombol Back/Forward browser ditekan. */
+    function syncViewFromHash() {
+        const hashKey = window.location.hash.replace('#', '').toLowerCase();
+        if (PORTAL_DATA[hashKey]) {
+            showSubjects(hashKey, false);
+        } else {
+            showLevelSelection(false);
+        }
+    }
+
+    levelGrid.querySelectorAll('[data-level]').forEach((button) => {
+        button.addEventListener('click', () => {
+            showSubjects(button.dataset.level, true);
+        });
     });
 
-    // Interactive glow effect based on mouse position
-    document.getElementById('subjects-grid').addEventListener('mousemove', e => {
-        for(const card of cards) {
-            const rect = card.getBoundingClientRect();
-            // Calculate mouse position relative to the card
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            // Set CSS variables that drive the radial gradient mask in CSS
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        }
+    backButton.addEventListener('click', () => {
+        showLevelSelection(true);
     });
+
+    window.addEventListener('hashchange', syncViewFromHash);
+
+    attachGlowEffect(levelGrid);
+    attachGlowEffect(subjectsGrid);
+    syncViewFromHash();
 });
