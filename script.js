@@ -6,6 +6,7 @@ const PORTAL_DATA = {
     smp: {
         name: 'SMPS Plus Darul Ulum',
         subtitle: 'SMPS Plus Darul Ulum 2026',
+        shortBadgeText: 'SMPS Plus',
         badgeText: 'Jenjang: SMPS Plus Darul Ulum',
         theme: {
             accentText: 'text-brand',
@@ -33,6 +34,7 @@ const PORTAL_DATA = {
     smk: {
         name: 'SMK Darul Ulum',
         subtitle: 'SMK Darul Ulum 2026',
+        shortBadgeText: 'SMK',
         badgeText: 'Jenjang: SMK Darul Ulum',
         theme: {
             accentText: 'text-brand-secondary',
@@ -127,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         card.className = [
-            'card group flex items-center gap-5 p-6 rounded-2xl bg-slate-800/40 border border-white/10',
+            'card group flex items-center gap-4 sm:gap-5 p-4 sm:p-6 rounded-2xl bg-slate-800/40 border border-white/10',
             'backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300',
             'hover:bg-slate-800/70 hover:-translate-y-1 relative overflow-hidden card-glow',
             theme.hoverBorder,
@@ -136,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const iconBox = document.createElement('div');
         iconBox.className = [
-            'w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-3xl',
+            'w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl sm:text-3xl shrink-0',
             'transition-all duration-300 relative z-10 group-hover:text-white group-hover:scale-110 group-hover:rotate-[5deg]',
             theme.accentText,
             theme.iconHoverBg,
@@ -147,14 +149,14 @@ document.addEventListener('DOMContentLoaded', () => {
         iconBox.appendChild(icon);
 
         const content = document.createElement('div');
-        content.className = 'flex-1 relative z-10';
+        content.className = 'flex-1 min-w-0 relative z-10';
 
         const title = document.createElement('h3');
-        title.className = `font-heading text-slate-50 text-lg font-semibold mb-1 transition-colors duration-300 ${theme.hoverText}`;
+        title.className = `font-heading text-slate-50 text-base sm:text-lg font-semibold mb-0.5 sm:mb-1 transition-colors duration-300 ${theme.hoverText}`;
         title.textContent = subject.name;
 
         const actionLabel = document.createElement('span');
-        actionLabel.className = 'text-slate-400 text-sm flex items-center gap-1.5 font-medium transition-colors duration-300 group-hover:text-slate-50';
+        actionLabel.className = 'text-slate-400 text-xs sm:text-sm flex items-center gap-1.5 font-medium transition-colors duration-300 group-hover:text-slate-50';
 
         if (isPlaceholder) {
             actionLabel.innerHTML = 'Link Segera Hadir <i class="ph-bold ph-clock"></i>';
@@ -171,6 +173,19 @@ document.addEventListener('DOMContentLoaded', () => {
         return card;
     }
 
+    /** Mengisi badge responsif (ringkas di HP, lengkap di layar lebih lebar). */
+    function setResponsiveBadgeText(element, mobileText, desktopText) {
+        const mobileSpan = document.createElement('span');
+        mobileSpan.className = 'sm:hidden';
+        mobileSpan.textContent = mobileText;
+
+        const desktopSpan = document.createElement('span');
+        desktopSpan.className = 'hidden sm:inline';
+        desktopSpan.textContent = desktopText;
+
+        element.replaceChildren(mobileSpan, desktopSpan);
+    }
+
     /** Menampilkan halaman pilihan jenjang awal. */
     function showLevelSelection(updateHash = true) {
         subjectsSection.classList.add('hidden');
@@ -179,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.title = DEFAULT_HEADER.title;
         headerSubtitle.textContent = DEFAULT_HEADER.subtitle;
-        headerSubtitle.className = `font-heading text-xl md:text-2xl font-medium ${DEFAULT_HEADER.subtitleClass} mb-4 tracking-wide`;
+        headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${DEFAULT_HEADER.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
         headerDescription.textContent = DEFAULT_HEADER.description;
 
         if (updateHash && window.location.hash) {
@@ -203,12 +218,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.title = `Portal UAS ${level.subtitle}`;
         headerSubtitle.textContent = level.subtitle;
-        headerSubtitle.className = `font-heading text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-4 tracking-wide`;
+        headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
         headerDescription.textContent = 'Pilih mata pelajaran di bawah ini untuk memulai ujian.';
 
-        activeLevelBadge.textContent = level.badgeText;
-        activeLevelBadge.className = `px-3.5 py-1.5 rounded-full text-xs font-semibold border ${level.theme.badgeClass}`;
-        subjectCount.textContent = `${level.subjects.length} Mata Pelajaran`;
+        const backIconCircle = backButton.querySelector('span');
+        if (backIconCircle) {
+            backIconCircle.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-200 transition-all duration-300 ${level.theme.iconHoverBg} group-hover:text-white group-hover:-translate-x-0.5`;
+        }
+
+        setResponsiveBadgeText(activeLevelBadge, level.shortBadgeText, level.badgeText);
+        activeLevelBadge.className = `px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border truncate ${level.theme.badgeClass}`;
+        setResponsiveBadgeText(subjectCount, `${level.subjects.length} Mapel`, `${level.subjects.length} Mata Pelajaran`);
 
         subjectsGrid.replaceChildren(
             ...level.subjects.map((subject) => createSubjectCard(subject, level))
