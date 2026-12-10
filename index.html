@@ -178,12 +178,23 @@
             </div>
         </section>
 
+        <!-- Class Selection View -->
+        <section id="class-selection" aria-label="Pilihan Kelas" class="hidden flex-1 flex-col items-center">
+            <div class="w-full max-w-3xl mb-5 sm:mb-6">
+                <button type="button" id="back-to-level-button" class="group inline-flex items-center gap-2 py-1 text-slate-400 text-sm font-medium transition-colors duration-200 hover:text-white cursor-pointer">
+                    <i class="ph-bold ph-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i>
+                    <span>Kembali ke Pilihan Jenjang</span>
+                </button>
+            </div>
+            <div id="class-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full max-w-3xl"></div>
+        </section>
+
         <!-- Subjects View -->
         <section id="subjects-section" aria-label="Daftar Mata Pelajaran" class="hidden flex-1 flex-col">
             <div class="flex items-center mb-5 sm:mb-6">
                 <button type="button" id="back-button" class="group inline-flex items-center gap-2 py-1 text-slate-400 text-sm font-medium transition-colors duration-200 hover:text-white cursor-pointer">
                     <i class="ph-bold ph-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i>
-                    <span>Kembali</span>
+                    <span>Kembali ke Pilihan Kelas</span>
                 </button>
             </div>
 

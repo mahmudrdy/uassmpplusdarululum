@@ -1,60 +1,106 @@
 /**
- * Konfigurasi data jenjang dan mata pelajaran Portal UAS Darul Ulum 2026.
- * Untuk mengaktifkan link ujian SMK, ganti nilai `url: '#'` dengan tautan Google Forms yang sesuai.
+ * Konfigurasi data jenjang, kelas (1-3), dan mata pelajaran Portal UAS Darul Ulum 2026.
+ * Untuk mengaktifkan link ujian per kelas, ganti nilai `url: '#'` dengan tautan Google Forms yang sesuai.
  */
+const CLASS_LIST = ['1', '2', '3'];
+
 const PORTAL_DATA = {
     smp: {
         name: 'SMPS Plus Darul Ulum',
         subtitle: 'SMPS Plus Darul Ulum 2026',
-        shortBadgeText: 'SMPS Plus',
-        badgeText: 'Jenjang: SMPS Plus Darul Ulum',
         theme: {
             accentText: 'text-brand',
             hoverText: 'group-hover:text-brand',
             hoverBorder: 'hover:border-brand/40',
             hoverShadow: 'hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(16,185,129,0.2)]',
             iconHoverBg: 'group-hover:bg-gradient-brand',
-            badgeClass: 'bg-brand/10 text-brand border-brand/20',
             subtitleClass: 'text-brand',
         },
-        subjects: [
-            { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: 'https://forms.gle/PomFUfN23CPFqtqb8' },
-            { name: 'TIK', icon: 'ph-desktop', url: 'https://forms.gle/sP575hCz1T9qrHxb8' },
-            { name: 'IPA', icon: 'ph-flask', url: 'https://forms.gle/eL1DpLVgP3Pq7AkPA' },
-            { name: 'PRAKARYA', icon: 'ph-palette', url: 'https://forms.gle/EYQieRvJd4gK4bUt8' },
-            { name: 'B. INGGRIS', icon: 'ph-translate', url: 'https://forms.gle/mcfZiTfQknK7gCTq6' },
-            { name: 'MATEMATIKA', icon: 'ph-calculator', url: 'https://forms.gle/krq8QE8DEooVzxhR8' },
-            { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: 'https://forms.gle/cJ5ARVPurMQo8ppF7' },
-            { name: 'B. MADURA', icon: 'ph-chats', url: 'https://forms.gle/CDTSoUpp61kLY7Jh7' },
-            { name: 'PKN', icon: 'ph-scales', url: 'https://forms.gle/pZYW5Kc4YF5HiJESA' },
-            { name: 'FIQIH', icon: 'ph-book-bookmark', url: 'https://forms.gle/u4aPLXSQ7kNuLe7B9' },
-            { name: 'AQOID', icon: 'ph-hands-praying', url: 'https://forms.gle/VY1S98UU49SxN7n47' },
-        ],
+        classes: {
+            '1': [
+                { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: 'https://forms.gle/PomFUfN23CPFqtqb8' },
+                { name: 'TIK', icon: 'ph-desktop', url: 'https://forms.gle/sP575hCz1T9qrHxb8' },
+                { name: 'IPA', icon: 'ph-flask', url: 'https://forms.gle/eL1DpLVgP3Pq7AkPA' },
+                { name: 'PRAKARYA', icon: 'ph-palette', url: 'https://forms.gle/EYQieRvJd4gK4bUt8' },
+                { name: 'B. INGGRIS', icon: 'ph-translate', url: 'https://forms.gle/mcfZiTfQknK7gCTq6' },
+                { name: 'MATEMATIKA', icon: 'ph-calculator', url: 'https://forms.gle/krq8QE8DEooVzxhR8' },
+                { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: 'https://forms.gle/cJ5ARVPurMQo8ppF7' },
+                { name: 'B. MADURA', icon: 'ph-chats', url: 'https://forms.gle/CDTSoUpp61kLY7Jh7' },
+                { name: 'PKN', icon: 'ph-scales', url: 'https://forms.gle/pZYW5Kc4YF5HiJESA' },
+                { name: 'FIQIH', icon: 'ph-book-bookmark', url: 'https://forms.gle/u4aPLXSQ7kNuLe7B9' },
+                { name: 'AQOID', icon: 'ph-hands-praying', url: 'https://forms.gle/VY1S98UU49SxN7n47' },
+            ],
+            '2': [
+                { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: '#' },
+                { name: 'TIK', icon: 'ph-desktop', url: '#' },
+                { name: 'IPA', icon: 'ph-flask', url: '#' },
+                { name: 'PRAKARYA', icon: 'ph-palette', url: '#' },
+                { name: 'B. INGGRIS', icon: 'ph-translate', url: '#' },
+                { name: 'MATEMATIKA', icon: 'ph-calculator', url: '#' },
+                { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: '#' },
+                { name: 'B. MADURA', icon: 'ph-chats', url: '#' },
+                { name: 'PKN', icon: 'ph-scales', url: '#' },
+                { name: 'FIQIH', icon: 'ph-book-bookmark', url: '#' },
+                { name: 'AQOID', icon: 'ph-hands-praying', url: '#' },
+            ],
+            '3': [
+                { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: '#' },
+                { name: 'TIK', icon: 'ph-desktop', url: '#' },
+                { name: 'IPA', icon: 'ph-flask', url: '#' },
+                { name: 'PRAKARYA', icon: 'ph-palette', url: '#' },
+                { name: 'B. INGGRIS', icon: 'ph-translate', url: '#' },
+                { name: 'MATEMATIKA', icon: 'ph-calculator', url: '#' },
+                { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: '#' },
+                { name: 'B. MADURA', icon: 'ph-chats', url: '#' },
+                { name: 'PKN', icon: 'ph-scales', url: '#' },
+                { name: 'FIQIH', icon: 'ph-book-bookmark', url: '#' },
+                { name: 'AQOID', icon: 'ph-hands-praying', url: '#' },
+            ],
+        },
     },
     smk: {
         name: 'SMK Darul Ulum',
         subtitle: 'SMK Darul Ulum 2026',
-        shortBadgeText: 'SMK',
-        badgeText: 'Jenjang: SMK Darul Ulum',
         theme: {
             accentText: 'text-brand-secondary',
             hoverText: 'group-hover:text-brand-secondary',
             hoverBorder: 'hover:border-brand-secondary/40',
             hoverShadow: 'hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(59,130,246,0.25)]',
             iconHoverBg: 'group-hover:bg-gradient-smk',
-            badgeClass: 'bg-brand-secondary/10 text-brand-secondary border-brand-secondary/20',
             subtitleClass: 'text-brand-secondary',
         },
-        subjects: [
-            { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: '#' },
-            { name: 'TIK', icon: 'ph-desktop', url: '#' },
-            { name: 'IPA', icon: 'ph-flask', url: '#' },
-            { name: 'PRAKARYA', icon: 'ph-palette', url: '#' },
-            { name: 'B. INGGRIS', icon: 'ph-translate', url: '#' },
-            { name: 'MATEMATIKA', icon: 'ph-calculator', url: '#' },
-            { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: '#' },
-            { name: 'PKN', icon: 'ph-scales', url: '#' },
-        ],
+        classes: {
+            '1': [
+                { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: '#' },
+                { name: 'TIK', icon: 'ph-desktop', url: '#' },
+                { name: 'IPA', icon: 'ph-flask', url: '#' },
+                { name: 'PRAKARYA', icon: 'ph-palette', url: '#' },
+                { name: 'B. INGGRIS', icon: 'ph-translate', url: '#' },
+                { name: 'MATEMATIKA', icon: 'ph-calculator', url: '#' },
+                { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: '#' },
+                { name: 'PKN', icon: 'ph-scales', url: '#' },
+            ],
+            '2': [
+                { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: '#' },
+                { name: 'TIK', icon: 'ph-desktop', url: '#' },
+                { name: 'IPA', icon: 'ph-flask', url: '#' },
+                { name: 'PRAKARYA', icon: 'ph-palette', url: '#' },
+                { name: 'B. INGGRIS', icon: 'ph-translate', url: '#' },
+                { name: 'MATEMATIKA', icon: 'ph-calculator', url: '#' },
+                { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: '#' },
+                { name: 'PKN', icon: 'ph-scales', url: '#' },
+            ],
+            '3': [
+                { name: 'IPS', icon: 'ph-globe-hemisphere-west', url: '#' },
+                { name: 'TIK', icon: 'ph-desktop', url: '#' },
+                { name: 'IPA', icon: 'ph-flask', url: '#' },
+                { name: 'PRAKARYA', icon: 'ph-palette', url: '#' },
+                { name: 'B. INGGRIS', icon: 'ph-translate', url: '#' },
+                { name: 'MATEMATIKA', icon: 'ph-calculator', url: '#' },
+                { name: 'B. INDONESIA', icon: 'ph-book-open-text', url: '#' },
+                { name: 'PKN', icon: 'ph-scales', url: '#' },
+            ],
+        },
     },
 };
 
@@ -68,6 +114,9 @@ const DEFAULT_HEADER = {
 document.addEventListener('DOMContentLoaded', () => {
     const levelSelection = document.getElementById('level-selection');
     const levelGrid = document.getElementById('level-grid');
+    const classSelection = document.getElementById('class-selection');
+    const classGrid = document.getElementById('class-grid');
+    const backToLevelButton = document.getElementById('back-to-level-button');
     const subjectsSection = document.getElementById('subjects-section');
     const subjectsGrid = document.getElementById('subjects-grid');
     const backButton = document.getElementById('back-button');
@@ -76,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const toastEl = document.getElementById('toast');
     const toastMessageEl = document.getElementById('toast-message');
 
+    let currentLevelKey = null;
     let toastTimer = null;
 
     /** Menampilkan notifikasi singkat saat tautan ujian belum tersedia. */
@@ -114,8 +164,54 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    /** Membangun elemen kartu pilihan kelas (Kelas 1 - 3). */
+    function createClassCard(levelKey, classNumber, level) {
+        const { theme } = level;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = [
+            'card group text-left flex items-center gap-4 sm:flex-col sm:items-start sm:gap-5 p-4 sm:p-6 rounded-2xl',
+            'bg-slate-800/40 border border-white/10 backdrop-blur-md opacity-0 translate-y-5',
+            'transition-all duration-300 hover:bg-slate-800/70 hover:-translate-y-1',
+            'relative overflow-hidden card-glow cursor-pointer',
+            theme.hoverBorder,
+            theme.hoverShadow,
+        ].join(' ');
+
+        const iconBox = document.createElement('div');
+        iconBox.className = [
+            'w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/5 flex items-center justify-center',
+            'font-heading font-bold text-xl sm:text-2xl shrink-0 transition-all duration-300',
+            'relative z-10 group-hover:text-white group-hover:scale-110 group-hover:rotate-[5deg]',
+            theme.accentText,
+            theme.iconHoverBg,
+        ].join(' ');
+        iconBox.textContent = classNumber;
+
+        const content = document.createElement('div');
+        content.className = 'flex-1 min-w-0 relative z-10';
+
+        const title = document.createElement('h3');
+        title.className = `font-heading text-slate-50 text-lg sm:text-xl font-bold mb-0.5 sm:mb-1 transition-colors duration-300 ${theme.hoverText}`;
+        title.textContent = `Kelas ${classNumber}`;
+
+        const actionLabel = document.createElement('span');
+        actionLabel.className = 'text-slate-400 text-xs sm:text-sm inline-flex items-center gap-1.5 font-medium transition-colors duration-300 group-hover:text-slate-50';
+        actionLabel.innerHTML = 'Pilih Kelas <i class="ph-bold ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>';
+
+        content.append(title, actionLabel);
+        card.append(iconBox, content);
+
+        card.addEventListener('click', () => {
+            showSubjects(levelKey, classNumber, true);
+        });
+
+        return card;
+    }
+
     /** Membangun elemen kartu mata pelajaran. */
-    function createSubjectCard(subject, level) {
+    function createSubjectCard(subject, level, classNumber) {
         const { theme } = level;
         const isPlaceholder = !subject.url || subject.url === '#';
 
@@ -160,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
             actionLabel.innerHTML = 'Link Segera Hadir <i class="ph-bold ph-clock"></i>';
             card.addEventListener('click', (e) => {
                 e.preventDefault();
-                showToast(`Link ujian ${subject.name} (${level.name}) belum tersedia.`);
+                showToast(`Link ujian ${subject.name} (${level.name} Kelas ${classNumber}) belum tersedia.`);
             });
         } else {
             actionLabel.innerHTML = 'Mulai Ujian <i class="ph-bold ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>';
@@ -173,6 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /** Menampilkan halaman pilihan jenjang awal. */
     function showLevelSelection(updateHash = true) {
+        currentLevelKey = null;
+        classSelection.classList.add('hidden');
+        classSelection.classList.remove('flex');
         subjectsSection.classList.add('hidden');
         subjectsSection.classList.remove('flex');
         levelSelection.classList.remove('hidden');
@@ -189,29 +288,66 @@ document.addEventListener('DOMContentLoaded', () => {
         animateCards(levelGrid);
     }
 
-    /** Menampilkan daftar mata pelajaran sesuai jenjang yang dipilih. */
-    function showSubjects(levelKey, updateHash = true) {
+    /** Menampilkan halaman pilihan kelas (1-3) untuk jenjang yang dipilih. */
+    function showClassSelection(levelKey, updateHash = true) {
         const level = PORTAL_DATA[levelKey];
         if (!level) {
             showLevelSelection(false);
             return;
         }
 
+        currentLevelKey = levelKey;
         levelSelection.classList.add('hidden');
-        subjectsSection.classList.remove('hidden');
-        subjectsSection.classList.add('flex');
+        subjectsSection.classList.add('hidden');
+        subjectsSection.classList.remove('flex');
+        classSelection.classList.remove('hidden');
+        classSelection.classList.add('flex');
 
         document.title = `Portal UAS ${level.subtitle}`;
         headerSubtitle.textContent = level.subtitle;
         headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
-        headerDescription.textContent = 'Pilih mata pelajaran di bawah ini untuk memulai ujian.';
+        headerDescription.textContent = 'Pilih kelas Anda di bawah ini untuk melihat daftar mata pelajaran.';
 
-        subjectsGrid.replaceChildren(
-            ...level.subjects.map((subject) => createSubjectCard(subject, level))
+        classGrid.replaceChildren(
+            ...CLASS_LIST.map((classNumber) => createClassCard(levelKey, classNumber, level))
         );
 
         if (updateHash && window.location.hash !== `#${levelKey}`) {
             history.pushState(null, '', `#${levelKey}`);
+        }
+
+        animateCards(classGrid);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /** Menampilkan daftar mata pelajaran sesuai jenjang dan kelas yang dipilih. */
+    function showSubjects(levelKey, classNumber, updateHash = true) {
+        const level = PORTAL_DATA[levelKey];
+        const subjects = level && level.classes[classNumber];
+        if (!level || !subjects) {
+            showLevelSelection(false);
+            return;
+        }
+
+        currentLevelKey = levelKey;
+        levelSelection.classList.add('hidden');
+        classSelection.classList.add('hidden');
+        classSelection.classList.remove('flex');
+        subjectsSection.classList.remove('hidden');
+        subjectsSection.classList.add('flex');
+
+        document.title = `Portal UAS ${level.subtitle} - Kelas ${classNumber}`;
+        headerSubtitle.textContent = `${level.subtitle} • Kelas ${classNumber}`;
+        headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
+        headerDescription.textContent = 'Pilih mata pelajaran di bawah ini untuk memulai ujian.';
+
+        subjectsGrid.replaceChildren(
+            ...subjects.map((subject) => createSubjectCard(subject, level, classNumber))
+        );
+
+        const targetHash = `#${levelKey}-${classNumber}`;
+        if (updateHash && window.location.hash !== targetHash) {
+            history.pushState(null, '', targetHash);
         }
 
         animateCards(subjectsGrid);
@@ -220,9 +356,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /** Menentukan tampilan awal atau saat tombol Back/Forward browser ditekan. */
     function syncViewFromHash() {
-        const hashKey = window.location.hash.replace('#', '').toLowerCase();
-        if (PORTAL_DATA[hashKey]) {
-            showSubjects(hashKey, false);
+        const rawHash = window.location.hash.replace('#', '').toLowerCase();
+        const [levelKey, classNumber] = rawHash.split('-');
+
+        if (PORTAL_DATA[levelKey] && classNumber && PORTAL_DATA[levelKey].classes[classNumber]) {
+            showSubjects(levelKey, classNumber, false);
+        } else if (PORTAL_DATA[levelKey]) {
+            showClassSelection(levelKey, false);
         } else {
             showLevelSelection(false);
         }
@@ -230,17 +370,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     levelGrid.querySelectorAll('[data-level]').forEach((button) => {
         button.addEventListener('click', () => {
-            showSubjects(button.dataset.level, true);
+            showClassSelection(button.dataset.level, true);
         });
     });
 
-    backButton.addEventListener('click', () => {
+    backToLevelButton.addEventListener('click', () => {
         showLevelSelection(true);
+    });
+
+    backButton.addEventListener('click', () => {
+        if (currentLevelKey) {
+            showClassSelection(currentLevelKey, true);
+        } else {
+            showLevelSelection(true);
+        }
     });
 
     window.addEventListener('hashchange', syncViewFromHash);
 
     attachGlowEffect(levelGrid);
+    attachGlowEffect(classGrid);
     attachGlowEffect(subjectsGrid);
     syncViewFromHash();
 });
