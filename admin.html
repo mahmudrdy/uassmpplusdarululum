@@ -101,8 +101,9 @@
                                 placeholder="Masukkan PIN..."
                                 class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand transition-colors">
                         </div>
+                        <p id="login-error" class="hidden mt-1.5 text-xs text-rose-400 font-medium"></p>
                     </div>
-                    <button type="submit"
+                    <button type="submit" id="login-submit-btn"
                         class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand to-brand-secondary text-white font-semibold text-sm shadow-lg shadow-brand/20 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2">
                         <span>Masuk ke Dashboard</span>
                         <i class="ph-bold ph-arrow-right"></i>
@@ -248,7 +249,7 @@
                                     <th class="py-3 px-2.5 sm:px-4 min-w-[120px] sm:min-w-[160px]">Mata Pelajaran</th>
                                     <th class="py-3 px-2.5 sm:px-4 w-28 hidden sm:table-cell">Status</th>
                                     <th class="py-3 px-2.5 sm:px-4 min-w-[160px] sm:min-w-[220px]">Link Google Forms</th>
-                                    <th class="py-3 px-2.5 sm:px-4 w-12 sm:w-16 text-center">Buka</th>
+                                    <th class="py-3 px-2.5 sm:px-4 w-20 sm:w-24 text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-subjects-list" class="divide-y divide-white/5 text-sm"></tbody>

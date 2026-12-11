@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const editorView = document.getElementById('editor-view');
     const loginForm = document.getElementById('login-form');
     const pinInput = document.getElementById('pin-input');
+    const loginError = document.getElementById('login-error');
+    const loginSubmitBtn = document.getElementById('login-submit-btn');
     const logoutBtn = document.getElementById('logout-btn');
     const apiWarning = document.getElementById('api-warning');
     const subjectsList = document.getElementById('admin-subjects-list');
@@ -184,6 +186,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // Action
             const tdAction = document.createElement('td');
             tdAction.className = 'py-3 px-2.5 sm:px-4 text-center';
+            const actionWrap = document.createElement('div');
+            actionWrap.className = 'inline-flex items-center justify-center gap-1.5';
+
             const testLink = document.createElement('a');
             testLink.href = isFilled ? subject.url : '#';
             testLink.target = '_blank';
@@ -191,7 +196,16 @@ document.addEventListener('DOMContentLoaded', () => {
             testLink.title = 'Buka link';
             testLink.className = `inline-flex items-center justify-center p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-colors ${isFilled ? '' : 'opacity-35 pointer-events-none'}`;
             testLink.innerHTML = '<i class="ph-bold ph-arrow-square-out text-sm"></i>';
-            tdAction.appendChild(testLink);
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.title = `Hapus ${subject.name}`;
+            deleteBtn.className = 'inline-flex items-center justify-center p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500/20 hover:text-rose-300 transition-colors cursor-pointer';
+            deleteBtn.innerHTML = '<i class="ph-bold ph-trash text-sm"></i>';
+            deleteBtn.addEventListener('click', () => deleteSubject(index));
+
+            actionWrap.append(testLink, deleteBtn);
+            tdAction.appendChild(actionWrap);
 
             input.addEventListener('input', () => {
                 const val = input.value.trim();
@@ -335,6 +349,61 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    async function deleteSubject(index) {
+        const list = PORTAL_DATA[activeLevel]?.classes[activeClass];
+        const subject = list?.[index];
+        if (!subject) return;
+
+        if (!confirm(`Hapus mata pelajaran ${subject.name} dari kelas ${activeClass}?`)) {
+            return;
+        }
+
+        list.splice(index, 1);
+        renderSubjectsEditor();
+
+        if (!hasApiUrl()) {
+            showToast(`${subject.name} dihapus dari pratinjau lokal.`);
+            return;
+        }
+
+        const pin = sessionStorage.getItem(SESSION_PIN_KEY) || '';
+        try {
+            const res = await fetch(PORTAL_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    pin,
+                    action: 'delete',
+                    jenjang: activeLevel,
+                    kelas: activeClass,
+                    mapel: subject.name,
+                }),
+                redirect: 'follow',
+            });
+            const json = await res.json();
+            if (!json.ok) throw new Error(json.error || 'Gagal menghapus.');
+            showToast(`${subject.name} berhasil dihapus.`);
+        } catch (err) {
+            if (err instanceof TypeError) {
+                await fetch(PORTAL_API_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        pin,
+                        action: 'delete',
+                        jenjang: activeLevel,
+                        kelas: activeClass,
+                        mapel: subject.name,
+                    }),
+                });
+                showToast(`${subject.name} dihapus dari Spreadsheet.`);
+            } else {
+                showToast(`Gagal menghapus: ${err.message}`);
+            }
+        }
+    }
+
     function openEditor() {
         loginView.classList.add('hidden');
         editorView.classList.remove('hidden');
@@ -342,13 +411,41 @@ document.addEventListener('DOMContentLoaded', () => {
         loadFromSpreadsheet(true);
     }
 
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const pin = pinInput.value.trim();
         if (!pin) return;
-        sessionStorage.setItem(SESSION_PIN_KEY, pin);
-        pinInput.value = '';
-        openEditor();
+
+        loginError.classList.add('hidden');
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.classList.add('opacity-60');
+
+        try {
+            if (hasApiUrl()) {
+                const res = await fetch(PORTAL_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ pin, action: 'verify' }),
+                    redirect: 'follow',
+                });
+                const json = await res.json();
+                if (!json.ok) {
+                    throw new Error(json.error || 'PIN admin salah.');
+                }
+            } else if (pin !== '2026') {
+                throw new Error('PIN admin salah.');
+            }
+
+            sessionStorage.setItem(SESSION_PIN_KEY, pin);
+            pinInput.value = '';
+            openEditor();
+        } catch (err) {
+            loginError.textContent = err instanceof TypeError ? 'Gagal terhubung ke server.' : err.message;
+            loginError.classList.remove('hidden');
+        } finally {
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.classList.remove('opacity-60');
+        }
     });
 
     logoutBtn.addEventListener('click', () => {
