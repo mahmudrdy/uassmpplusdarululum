@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const statTotal = document.getElementById('stat-total');
     const statActive = document.getElementById('stat-active');
     const statEmpty = document.getElementById('stat-empty');
-    const activeContextLabel = document.getElementById('active-context-label');
+    const activeSchoolLabel = document.getElementById('active-school-label');
+    const activeClassLabel = document.getElementById('active-class-label');
 
     // Sidebar mobile drawer
     const sidebar = document.getElementById('sidebar');
@@ -137,7 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
         updateTabStyles();
         const level = PORTAL_DATA[activeLevel];
         const subjects = level?.classes[activeClass] || [];
-        activeContextLabel.textContent = `${level?.name || ''} • Kelas ${activeClass}`;
+        activeSchoolLabel.textContent = level?.name || '';
+        activeClassLabel.textContent = `Kelas ${activeClass}`;
 
         const rows = subjects.map((subject, index) => {
             const isFilled = subject.url && subject.url !== '#';
