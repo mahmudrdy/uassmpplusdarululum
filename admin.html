@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal UAS Darul Ulum 2026</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#10b981',
+                            secondary: '#3b82f6',
+                            tertiary: '#8b5cf6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html.light-mode body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        html.light-mode #sidebar,
+        html.light-mode header,
+        html.light-mode #login-view > div,
+        html.light-mode #add-subject-modal > div,
+        html.light-mode #save-popup-modal > div,
+        html.light-mode #stat-total-card,
+        html.light-mode #stat-active-card,
+        html.light-mode #stat-empty-card,
+        html.light-mode #table-card {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+        }
+        html.light-mode thead tr,
+        html.light-mode #table-footer {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+        html.light-mode .text-slate-100,
+        html.light-mode .text-slate-200 {
+            color: #0f172a !important;
+        }
+        html.light-mode .text-slate-300,
+        html.light-mode .text-slate-400 {
+            color: #475569 !important;
+        }
+        html.light-mode input,
+        html.light-mode select {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light-mode .border-white\/10,
+        html.light-mode .border-white\/5 {
+            border-color: #e2e8f0 !important;
+        }
+        html.light-mode #theme-toggle-btn {
+            color: #334155 !important;
+        }
+        html.light-mode #theme-toggle-btn:hover {
+            color: #0f172a !important;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-slate-50 font-sans min-h-screen overflow-x-hidden relative selection:bg-brand selection:text-white">
+    <!-- Login View -->
+    <section id="login-view" class="min-h-screen flex items-center justify-center px-4">
+        <div class="w-full max-w-sm rounded-xl bg-slate-900/80 border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-brand via-brand-secondary to-brand-tertiary"></div>
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-col items-center text-center mb-6">
+                    <div class="w-16 h-16 rounded-xl bg-white/5 border border-white/10 p-2 flex items-center justify-center mb-3.5">
+                        <img src="assets/logo-yayasan.png" alt="Logo Yayasan Al Khaliliy" class="w-full h-full object-contain">
+                    </div>
+                    <h1 class="font-heading text-xl sm:text-2xl font-bold text-slate-100">Admin Portal UAS</h1>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Masuk untuk mengelola tautan ujian</p>
+                </div>
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="pin-input" class="block text-xs font-medium text-slate-300 mb-1.5">PIN Administrator</label>
+                        <div class="relative">
+                            <i class="ph-bold ph-lock-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                            <input id="pin-input" type="password" inputmode="numeric" autocomplete="current-password" required
+                                placeholder="Masukkan PIN..."
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand transition-colors">
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand to-brand-secondary text-white font-semibold text-sm shadow-lg shadow-brand/20 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>Masuk ke Dashboard</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </form>
+                <div class="mt-5 pt-4 border-t border-white/10 text-center">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
+                        <i class="ph-bold ph-arrow-left"></i>
+                        <span>Kembali ke Portal Siswa</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <div id="editor-view" class="hidden min-h-screen flex-col lg:flex-row">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-black/60 z-30 lg:hidden"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:sticky lg:top-0 lg:h-screen shrink-0 inset-y-0 left-0 z-40 w-64 bg-slate-900 border-r border-white/10 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="assets/logo-yayasan.png" alt="Logo" class="w-9 h-9 object-contain">
+                    <div>
+                        <div class="font-heading text-sm font-bold text-slate-100">Admin Panel</div>
+                        <div class="text-[11px] text-slate-400">Portal UAS 2026</div>
+                    </div>
+                </div>
+                <button type="button" id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-5 overflow-y-auto">
+                <div>
+                    <div class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Jenjang Sekolah</div>
+                    <div class="space-y-1" id="level-tabs">
+                        <button type="button" data-level="smp" class="level-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                            <img src="assets/logo-smp.png" alt="" class="w-5 h-5 object-contain rounded">
+                            <span>SMPS Plus Darul Ulum</span>
+                        </button>
+                        <button type="button" data-level="smk" class="level-tab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                            <img src="assets/logo-smk.png" alt="" class="w-5 h-5 object-contain rounded">
+                            <span>SMK Darul Ulum</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pilih Kelas</div>
+                    <div class="space-y-1" id="class-tabs">
+                        <button type="button" data-class="1" class="class-tab w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                            <i class="ph-duotone ph-graduation-cap text-base"></i>
+                            <span>Kelas 1</span>
+                        </button>
+                        <button type="button" data-class="2" class="class-tab w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                            <i class="ph-duotone ph-graduation-cap text-base"></i>
+                            <span>Kelas 2</span>
+                        </button>
+                        <button type="button" data-class="3" class="class-tab w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+                            <i class="ph-duotone ph-graduation-cap text-base"></i>
+                            <span>Kelas 3</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <a href="index.html" target="_blank" rel="noopener noreferrer"
+                    class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors">
+                    <i class="ph-bold ph-arrow-square-out text-base"></i>
+                    <span>Lihat Portal Siswa</span>
+                </a>
+                <button type="button" id="logout-btn"
+                    class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer">
+                    <i class="ph-bold ph-sign-out text-base"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Header -->
+            <header class="h-16 px-4 sm:px-6 border-b border-white/10 bg-slate-900/50 backdrop-blur-md flex items-center justify-between gap-3 sticky top-0 z-20">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" id="open-sidebar-btn" class="lg:hidden p-2 rounded-lg bg-white/5 text-slate-300 hover:text-white cursor-pointer">
+                        <i class="ph-bold ph-list text-lg"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h2 id="active-context-label" class="font-heading text-sm sm:text-base font-bold text-slate-100 truncate">SMPS Plus Darul Ulum • Kelas 1</h2>
+                        <p class="text-[11px] text-slate-400 hidden sm:block">Kelola tautan Google Forms dan tambah mata pelajaran</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="theme-toggle-btn" title="Ganti Tema (Gelap/Terang)"
+                        class="p-1.5 text-slate-300 hover:opacity-75 transition-opacity cursor-pointer">
+                        <i id="theme-toggle-icon" class="ph-bold ph-sun text-lg sm:text-xl"></i>
+                    </button>
+                    <button type="button" id="open-add-modal-btn"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand/15 border border-brand/30 text-brand text-xs sm:text-sm font-semibold hover:bg-brand/25 transition-colors cursor-pointer shrink-0">
+                        <i class="ph-bold ph-plus"></i>
+                        <span>Tambah Mapel</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-4 sm:p-6 space-y-5 flex-1 flex flex-col">
+                <!-- API Warning -->
+                <div id="api-warning" class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
+                    <i class="ph-fill ph-warning-circle text-lg shrink-0 mt-0.5"></i>
+                    <div>
+                        <strong>PORTAL_API_URL</strong> di <code class="px-1.5 py-0.5 rounded bg-black/30">config.js</code> belum diisi.
+                        Data saat ini hanya pratinjau lokal dan belum bisa disimpan ke Google Sheets.
+                    </div>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                    <div id="stat-total-card" class="p-4 rounded-xl bg-slate-900/70 border border-white/10">
+                        <div class="text-[11px] sm:text-xs text-slate-400 mb-1">Total Mapel</div>
+                        <div id="stat-total" class="font-heading text-xl sm:text-2xl font-bold text-slate-100">0</div>
+                    </div>
+                    <div id="stat-active-card" class="p-4 rounded-xl bg-slate-900/70 border border-emerald-500/20">
+                        <div class="text-[11px] sm:text-xs text-emerald-400/80 mb-1">Link Aktif</div>
+                        <div id="stat-active" class="font-heading text-xl sm:text-2xl font-bold text-emerald-400">0</div>
+                    </div>
+                    <div id="stat-empty-card" class="p-4 rounded-xl bg-slate-900/70 border border-amber-500/20">
+                        <div class="text-[11px] sm:text-xs text-amber-400/80 mb-1">Belum Diisi</div>
+                        <div id="stat-empty" class="font-heading text-xl sm:text-2xl font-bold text-amber-400">0</div>
+                    </div>
+                </div>
+
+                <!-- Subjects Table Card -->
+                <div id="table-card" class="rounded-xl bg-slate-900/70 border border-white/10 overflow-hidden flex-1 flex flex-col">
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-white/10 bg-slate-950/40 text-[11px] uppercase tracking-wider text-slate-400">
+                                    <th class="py-3 px-2.5 sm:px-4 w-10 sm:w-12">No</th>
+                                    <th class="py-3 px-2.5 sm:px-4 min-w-[120px] sm:min-w-[160px]">Mata Pelajaran</th>
+                                    <th class="py-3 px-2.5 sm:px-4 w-28 hidden sm:table-cell">Status</th>
+                                    <th class="py-3 px-2.5 sm:px-4 min-w-[160px] sm:min-w-[220px]">Link Google Forms</th>
+                                    <th class="py-3 px-2.5 sm:px-4 w-12 sm:w-16 text-center">Buka</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-subjects-list" class="divide-y divide-white/5 text-sm"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Table Footer / Actions -->
+                    <div id="table-footer" class="p-3.5 sm:p-4 border-t border-white/10 bg-slate-950/30 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                        <button type="button" id="reload-btn"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-xs sm:text-sm font-medium hover:bg-white/10 hover:text-white transition-colors cursor-pointer">
+                            <i class="ph-bold ph-arrows-clockwise"></i>
+                            <span>Muat Ulang</span>
+                        </button>
+                        <button type="button" id="save-btn"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-brand to-brand-secondary text-white text-xs sm:text-sm font-semibold shadow-lg shadow-brand/20 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer">
+                            <i class="ph-bold ph-floppy-disk"></i>
+                            <span>Simpan Perubahan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Mata Pelajaran -->
+    <div id="add-subject-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-xl bg-slate-900 border border-white/10 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+                <h3 class="font-heading text-base sm:text-lg font-bold text-slate-100">Tambah Mata Pelajaran</h3>
+                <button type="button" id="close-modal-btn" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <form id="add-subject-form" class="p-5 space-y-4">
+                <div>
+                    <label for="new-subject-name" class="block text-xs font-medium text-slate-300 mb-1.5">Nama Mata Pelajaran</label>
+                    <input id="new-subject-name" type="text" required placeholder="Contoh: SEJARAH"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand">
+                </div>
+                <div>
+                    <label for="new-subject-icon" class="block text-xs font-medium text-slate-300 mb-1.5">Pilih Ikon</label>
+                    <select id="new-subject-icon"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand">
+                        <option value="ph-book-open-text">Buku / Bahasa</option>
+                        <option value="ph-calculator">Kalkulator / Matematika</option>
+                        <option value="ph-desktop">Komputer / TIK</option>
+                        <option value="ph-flask">Laboratorium / IPA</option>
+                        <option value="ph-globe-hemisphere-west">Globe / IPS</option>
+                        <option value="ph-scales">Timbangan / PKN</option>
+                        <option value="ph-translate">Bahasa Asing</option>
+                        <option value="ph-palette">Seni / Prakarya</option>
+                        <option value="ph-book-bookmark">Agama / Kitab</option>
+                        <option value="ph-basketball">Olahraga / PJOK</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="new-subject-url" class="block text-xs font-medium text-slate-300 mb-1.5">Link Google Forms (Opsional)</label>
+                    <input id="new-subject-url" type="url" placeholder="https://forms.gle/..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand">
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" id="cancel-modal-btn"
+                        class="px-4 py-2 rounded-xl bg-white/5 text-slate-300 text-xs sm:text-sm font-medium hover:bg-white/10 cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand to-brand-secondary text-white text-xs sm:text-sm font-semibold hover:opacity-95 cursor-pointer">
+                        Tambahkan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Popup Status Simpan -->
+    <div id="save-popup-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="w-full max-w-xs rounded-xl bg-slate-900 border border-white/10 shadow-2xl p-6 text-center">
+            <div id="save-popup-icon" class="mb-3 flex items-center justify-center"></div>
+            <h3 id="save-popup-title" class="font-heading text-base sm:text-lg font-bold text-slate-100 mb-1"></h3>
+            <p id="save-popup-desc" class="text-xs sm:text-sm text-slate-400 mb-5"></p>
+            <button type="button" id="save-popup-close-btn"
+                class="hidden w-full py-2 px-4 rounded-lg bg-gradient-to-r from-brand to-brand-secondary text-white text-xs sm:text-sm font-semibold hover:opacity-95 cursor-pointer">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 w-[calc(100%-2rem)] sm:w-auto max-w-md px-4 sm:px-5 py-3 rounded-full bg-slate-800/95 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md flex items-center justify-center sm:justify-start gap-2.5 transition-all duration-300">
+        <i class="ph-fill ph-info text-brand text-lg shrink-0"></i>
+        <span id="toast-message" class="truncate sm:whitespace-normal"></span>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

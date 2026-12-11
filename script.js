@@ -8,6 +8,7 @@ const PORTAL_DATA = {
     smp: {
         name: 'SMPS Plus Darul Ulum',
         subtitle: 'SMPS Plus Darul Ulum 2026',
+        logo: 'assets/logo-smp.png',
         theme: {
             accentText: 'text-brand',
             hoverText: 'group-hover:text-brand',
@@ -61,6 +62,7 @@ const PORTAL_DATA = {
     smk: {
         name: 'SMK Darul Ulum',
         subtitle: 'SMK Darul Ulum 2026',
+        logo: 'assets/logo-smk.png',
         theme: {
             accentText: 'text-brand-secondary',
             hoverText: 'group-hover:text-brand-secondary',
@@ -112,21 +114,46 @@ const DEFAULT_HEADER = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    const landingHeader = document.getElementById('landing-header');
+    const schoolHeader = document.getElementById('school-header');
+    const schoolLogo = document.getElementById('school-logo');
+    const schoolName = document.getElementById('school-name');
     const levelSelection = document.getElementById('level-selection');
+    if (!levelSelection) return;
     const levelGrid = document.getElementById('level-grid');
     const classSelection = document.getElementById('class-selection');
     const classGrid = document.getElementById('class-grid');
-    const backToLevelButton = document.getElementById('back-to-level-button');
     const subjectsSection = document.getElementById('subjects-section');
     const subjectsGrid = document.getElementById('subjects-grid');
-    const backButton = document.getElementById('back-button');
-    const headerSubtitle = document.getElementById('header-subtitle');
-    const headerDescription = document.getElementById('header-description');
     const toastEl = document.getElementById('toast');
     const toastMessageEl = document.getElementById('toast-message');
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeToggleIcon = document.getElementById('theme-toggle-icon');
 
+    const THEME_KEY = 'portal_uas_theme';
     let currentLevelKey = null;
+    let currentClassNumber = null;
     let toastTimer = null;
+
+    function applyTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.classList.toggle('light-mode', isLight);
+        if (themeToggleIcon) {
+            themeToggleIcon.className = isLight
+                ? 'ph-bold ph-moon text-lg'
+                : 'ph-bold ph-sun text-lg';
+        }
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const nextTheme = document.documentElement.classList.contains('light-mode') ? 'dark' : 'light';
+            localStorage.setItem(THEME_KEY, nextTheme);
+            applyTheme(nextTheme);
+        });
+    }
 
     /** Menampilkan notifikasi singkat saat tautan ujian belum tersedia. */
     function showToast(message) {
@@ -223,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         card.className = [
-            'card group flex items-center gap-4 sm:gap-5 p-4 sm:p-6 rounded-2xl bg-slate-800/40 border border-white/10',
+            'card group flex items-center gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-800/40 border border-white/10',
             'backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300',
             'hover:bg-slate-800/70 hover:-translate-y-1 relative overflow-hidden card-glow',
             theme.hoverBorder,
@@ -232,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const iconBox = document.createElement('div');
         iconBox.className = [
-            'w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/5 flex items-center justify-center text-2xl sm:text-3xl shrink-0',
+            'w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/5 flex items-center justify-center text-2xl shrink-0',
             'transition-all duration-300 relative z-10 group-hover:text-white group-hover:scale-110 group-hover:rotate-[5deg]',
             theme.accentText,
             theme.iconHoverBg,
@@ -267,9 +294,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return card;
     }
 
+    /** Memperbarui identitas sekolah. */
+    function updateSchoolHeader(level) {
+        schoolLogo.src = level.logo;
+        schoolLogo.alt = `Logo ${level.name}`;
+        schoolName.textContent = level.name;
+    }
+
     /** Menampilkan halaman pilihan jenjang awal. */
     function showLevelSelection(updateHash = true) {
         currentLevelKey = null;
+        currentClassNumber = null;
+        landingHeader.classList.remove('hidden');
+        schoolHeader.classList.add('hidden');
+        schoolHeader.classList.remove('flex');
         classSelection.classList.add('hidden');
         classSelection.classList.remove('flex');
         subjectsSection.classList.add('hidden');
@@ -277,9 +315,6 @@ document.addEventListener('DOMContentLoaded', () => {
         levelSelection.classList.remove('hidden');
 
         document.title = DEFAULT_HEADER.title;
-        headerSubtitle.textContent = DEFAULT_HEADER.subtitle;
-        headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${DEFAULT_HEADER.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
-        headerDescription.textContent = DEFAULT_HEADER.description;
 
         if (updateHash && window.location.hash) {
             history.pushState(null, '', window.location.pathname + window.location.search);
@@ -297,6 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         currentLevelKey = levelKey;
+        currentClassNumber = null;
+        landingHeader.classList.add('hidden');
+        schoolHeader.classList.remove('hidden');
+        schoolHeader.classList.add('flex');
         levelSelection.classList.add('hidden');
         subjectsSection.classList.add('hidden');
         subjectsSection.classList.remove('flex');
@@ -304,9 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
         classSelection.classList.add('flex');
 
         document.title = `Portal UAS ${level.subtitle}`;
-        headerSubtitle.textContent = level.subtitle;
-        headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
-        headerDescription.textContent = 'Pilih kelas Anda di bawah ini untuk melihat daftar mata pelajaran.';
+        updateSchoolHeader(level);
 
         classGrid.replaceChildren(
             ...CLASS_LIST.map((classNumber) => createClassCard(levelKey, classNumber, level))
@@ -330,6 +367,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         currentLevelKey = levelKey;
+        currentClassNumber = classNumber;
+        landingHeader.classList.add('hidden');
+        schoolHeader.classList.remove('hidden');
+        schoolHeader.classList.add('flex');
         levelSelection.classList.add('hidden');
         classSelection.classList.add('hidden');
         classSelection.classList.remove('flex');
@@ -337,9 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
         subjectsSection.classList.add('flex');
 
         document.title = `Portal UAS ${level.subtitle} - Kelas ${classNumber}`;
-        headerSubtitle.textContent = `${level.subtitle} • Kelas ${classNumber}`;
-        headerSubtitle.className = `font-heading text-lg sm:text-xl md:text-2xl font-medium ${level.theme.subtitleClass} mb-2.5 sm:mb-4 tracking-wide`;
-        headerDescription.textContent = 'Pilih mata pelajaran di bawah ini untuk memulai ujian.';
+        updateSchoolHeader(level);
 
         subjectsGrid.replaceChildren(
             ...subjects.map((subject) => createSubjectCard(subject, level, classNumber))
@@ -374,22 +413,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    backToLevelButton.addEventListener('click', () => {
-        showLevelSelection(true);
-    });
-
-    backButton.addEventListener('click', () => {
-        if (currentLevelKey) {
-            showClassSelection(currentLevelKey, true);
-        } else {
-            showLevelSelection(true);
-        }
-    });
-
     window.addEventListener('hashchange', syncViewFromHash);
 
     attachGlowEffect(levelGrid);
     attachGlowEffect(classGrid);
     attachGlowEffect(subjectsGrid);
     syncViewFromHash();
+
+    // Sinkronkan link terbaru dari Google Sheets jika PORTAL_API_URL sudah diatur
+    if (typeof PORTAL_API_URL === 'string' && PORTAL_API_URL.trim()) {
+        fetch(PORTAL_API_URL)
+            .then((res) => res.json())
+            .then((json) => {
+                if (!json.ok || !Array.isArray(json.data)) return;
+                for (const row of json.data) {
+                    const list = PORTAL_DATA[row.jenjang]?.classes[row.kelas];
+                    if (!list) continue;
+                    const target = list.find((s) => s.name.toUpperCase() === row.mapel.toUpperCase());
+                    if (target && row.url) {
+                        target.url = row.url;
+                    } else if (!target) {
+                        list.push({
+                            name: row.mapel,
+                            icon: row.ikon || 'ph-book-open-text',
+                            url: row.url || '#',
+                        });
+                    }
+                }
+                if (currentLevelKey && currentClassNumber) {
+                    showSubjects(currentLevelKey, currentClassNumber, false);
+                }
+            })
+            .catch(() => {
+                // Tetap gunakan data bawaan jika gagal terhubung ke Spreadsheet
+            });
+    }
 });

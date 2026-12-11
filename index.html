@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal UAS Darul Ulum 2026</title>
     <meta name="description" content="Portal resmi Ujian Akhir Semester SMK & SMPS Plus Darul Ulum tahun 2026.">
-    
+
     <!-- Favicon -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
@@ -47,13 +50,15 @@
             -webkit-text-fill-color: transparent;
             color: transparent;
         }
+
         .bg-gradient-brand {
             background-image: linear-gradient(to bottom right, #10b981, #3b82f6);
         }
+
         .bg-gradient-smk {
             background-image: linear-gradient(to bottom right, #3b82f6, #8b5cf6);
         }
-        
+
         /* Custom Animations */
         .blob {
             position: absolute;
@@ -62,11 +67,17 @@
             opacity: 0.4;
             animation: float 10s infinite ease-in-out alternate;
         }
+
         @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 50px) scale(1.1); }
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(30px, 50px) scale(1.1);
+            }
         }
-        
+
         .card-glow::before {
             content: '';
             position: absolute;
@@ -74,17 +85,16 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(
-                400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-                rgba(255, 255, 255, 0.08),
-                transparent 40%
-            );
+            background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                    rgba(255, 255, 255, 0.08),
+                    transparent 40%);
             border-radius: inherit;
             z-index: 0;
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
         }
+
         .group:hover .card-glow::before {
             opacity: 1;
         }
@@ -92,86 +102,177 @@
         .animate-in {
             animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
+
         @keyframes fadeUp {
             from {
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         @keyframes fadeDown {
             from {
                 opacity: 0;
                 transform: translateY(-30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         .animate-fade-down {
             animation: fadeDown 0.8s ease-out forwards;
         }
+        html.light-mode body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        html.light-mode .text-gradient {
+            background-image: linear-gradient(to right, #0f172a, #475569);
+        }
+        html.light-mode .card {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+            border-color: #e2e8f0 !important;
+        }
+        html.light-mode .card:hover {
+            background-color: #ffffff !important;
+        }
+        html.light-mode .text-slate-50,
+        html.light-mode .text-slate-100,
+        html.light-mode .text-slate-200 {
+            color: #0f172a !important;
+        }
+        html.light-mode .text-slate-300,
+        html.light-mode .text-slate-400 {
+            color: #475569 !important;
+        }
+        html.light-mode #theme-toggle-btn {
+            color: #334155 !important;
+        }
+        html.light-mode #theme-toggle-btn:hover {
+            color: #0f172a !important;
+        }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-50 font-sans min-h-screen overflow-x-hidden relative selection:bg-brand selection:text-white">
-    
+
+<body
+    class="bg-slate-900 text-slate-50 font-sans min-h-screen overflow-x-hidden relative selection:bg-brand selection:text-white">
+
     <!-- Animated background -->
     <div class="fixed inset-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
-        <div class="blob -top-[10%] -left-[10%] w-[40vw] h-[40vw] bg-[radial-gradient(circle,theme(colors.brand.DEFAULT)_0%,transparent_70%)]"></div>
-        <div class="blob -bottom-[10%] -right-[10%] w-[50vw] h-[50vw] bg-[radial-gradient(circle,theme(colors.brand.secondary)_0%,transparent_70%)] [animation-delay:-2s]"></div>
-        <div class="blob top-[40%] left-[40%] w-[30vw] h-[30vw] bg-[radial-gradient(circle,theme(colors.brand.tertiary)_0%,transparent_70%)] [animation-delay:-5s]"></div>
+        <div
+            class="blob -top-[10%] -left-[10%] w-[40vw] h-[40vw] bg-[radial-gradient(circle,theme(colors.brand.DEFAULT)_0%,transparent_70%)]">
+        </div>
+        <div
+            class="blob -bottom-[10%] -right-[10%] w-[50vw] h-[50vw] bg-[radial-gradient(circle,theme(colors.brand.secondary)_0%,transparent_70%)] [animation-delay:-2s]">
+        </div>
+        <div
+            class="blob top-[40%] left-[40%] w-[30vw] h-[30vw] bg-[radial-gradient(circle,theme(colors.brand.tertiary)_0%,transparent_70%)] [animation-delay:-5s]">
+        </div>
     </div>
 
-    <main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col min-h-screen w-full">
-        <!-- Header Section -->
-        <header class="text-center mb-7 sm:mb-10 animate-fade-down">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 sm:mb-6 bg-gradient-brand rounded-2xl flex items-center justify-center text-3xl sm:text-4xl text-white shadow-[0_10px_25px_-5px_rgba(16,185,129,0.4)] -rotate-6 hover:rotate-0 hover:scale-105 transition-transform duration-300">
-                <i class="ph-fill ph-graduation-cap"></i>
+    <!-- Theme Toggle Button -->
+    <button type="button" id="theme-toggle-btn" title="Ganti Tema (Gelap/Terang)"
+        class="fixed top-4 right-4 z-30 p-1 text-slate-300 hover:opacity-75 transition-opacity cursor-pointer">
+        <i id="theme-toggle-icon" class="ph-bold ph-sun text-xl"></i>
+    </button>
+
+    <main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col min-h-screen w-full">
+        <!-- Landing Header Section (hanya tampil di halaman awal) -->
+        <header id="landing-header" class="text-center mb-5 sm:mb-6 animate-fade-down">
+            <div class="flex items-center justify-center gap-3 sm:gap-5 mb-2.5 sm:mb-3">
+                <div
+                    class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-smp.png" alt="Logo SMPS Plus Darul Ulum"
+                        class="w-full h-full object-contain rounded-xl drop-shadow-[0_6px_15px_rgba(16,185,129,0.2)]">
+                </div>
+                <div
+                    class="w-16 h-16 sm:w-[72px] sm:h-[72px] flex items-center justify-center hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-yayasan.png" alt="Logo Yayasan Al Khaliliy"
+                        class="w-full h-full object-contain drop-shadow-[0_10px_25px_rgba(16,185,129,0.25)]">
+                </div>
+                <div
+                    class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-smk.png" alt="Logo SMK Darul Ulum"
+                        class="w-full h-full object-contain drop-shadow-[0_6px_15px_rgba(59,130,246,0.2)]">
+                </div>
             </div>
-            <h1 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-2 text-gradient">Ujian Akhir Semester</h1>
-            <h2 id="header-subtitle" class="font-heading text-lg sm:text-xl md:text-2xl font-medium text-brand mb-2.5 sm:mb-4 tracking-wide">SMK &amp; SMPS Plus Darul Ulum 2026</h2>
-            <p id="header-description" class="text-slate-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">Pilih jenjang pendidikan Anda di bawah ini untuk memulai ujian.</p>
+            <h1 class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold mb-1 text-gradient">Ujian Akhir Semester
+            </h1>
+            <h2 class="font-heading text-base sm:text-lg md:text-xl font-medium text-brand mb-1.5 sm:mb-2 tracking-wide">
+                SMK &amp; SMPS Plus Darul Ulum</h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-2">Pilih jenjang pendidikan Anda di
+                bawah ini untuk memulai ujian.</p>
         </header>
 
+        <!-- School Identity Header (logo di atas, nama sekolah di bawahnya) -->
+        <div id="school-header" class="hidden flex-col items-center text-center mt-6 sm:mt-10 mb-3 sm:mb-4 animate-fade-down">
+            <img id="school-logo" src="" alt=""
+                class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-xl mb-2.5 drop-shadow-[0_8px_20px_rgba(16,185,129,0.2)]">
+            <div id="school-name" class="font-heading text-base sm:text-lg font-semibold text-slate-200"></div>
+        </div>
+
         <!-- Level Selection View -->
-        <section id="level-selection" aria-label="Pilihan Jenjang Pendidikan" class="flex-1 flex items-start justify-center pt-1 sm:pt-2">
-            <div id="level-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full max-w-3xl">
-                <button type="button" data-level="smp" class="card level-card group text-left flex flex-col justify-between gap-4 sm:gap-6 p-5 sm:p-7 rounded-2xl bg-slate-800/40 border border-white/10 backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300 hover:bg-slate-800/70 hover:border-brand/40 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(16,185,129,0.2)] relative overflow-hidden card-glow cursor-pointer">
+        <section id="level-selection" aria-label="Pilihan Jenjang Pendidikan"
+            class="flex-1 flex items-start justify-center pt-1">
+            <div id="level-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 w-full max-w-3xl">
+                <button type="button" data-level="smp"
+                    class="card level-card group text-left flex flex-col justify-between gap-3 sm:gap-4 p-5 rounded-2xl bg-slate-800/40 border border-white/10 backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300 hover:bg-slate-800/70 hover:border-brand/40 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(16,185,129,0.2)] relative overflow-hidden card-glow cursor-pointer">
                     <div class="flex items-start justify-between gap-4 relative z-10 w-full">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/5 flex items-center justify-center text-3xl sm:text-4xl text-brand transition-all duration-300 group-hover:bg-gradient-brand group-hover:text-white group-hover:scale-110 group-hover:rotate-[5deg]">
-                            <i class="ph-duotone ph-student"></i>
+                        <div
+                            class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 p-1.5 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110">
+                            <img src="assets/logo-smp.png" alt="Logo SMPS Plus Darul Ulum"
+                                class="w-full h-full object-contain rounded-xl">
                         </div>
-                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand/10 text-brand border border-brand/20">
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-medium bg-brand/10 text-brand border border-brand/20">
                             11 Mapel
                         </span>
                     </div>
                     <div class="relative z-10">
-                        <h3 class="font-heading text-slate-50 text-xl sm:text-2xl font-bold mb-1.5 transition-colors duration-300 group-hover:text-brand">SMPS Plus Darul Ulum</h3>
-                        <p class="text-slate-400 text-xs sm:text-sm mb-4 sm:mb-5">Akses soal Ujian Akhir Semester jenjang Sekolah Menengah Pertama.</p>
-                        <span class="text-slate-300 text-sm inline-flex items-center gap-2 font-medium transition-colors duration-300 group-hover:text-white">
-                            Pilih Jenjang <i class="ph-bold ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                        <h3
+                            class="font-heading text-slate-50 text-lg sm:text-xl font-bold mb-1 transition-colors duration-300 group-hover:text-brand">
+                            SMPS Plus Darul Ulum</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mb-3">Akses soal Ujian Akhir Semester jenjang
+                            Sekolah Menengah Pertama.</p>
+                        <span
+                            class="text-slate-300 text-sm inline-flex items-center gap-2 font-medium transition-colors duration-300 group-hover:text-white">
+                            Pilih Jenjang <i
+                                class="ph-bold ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
                         </span>
                     </div>
                 </button>
 
-                <button type="button" data-level="smk" class="card level-card group text-left flex flex-col justify-between gap-4 sm:gap-6 p-5 sm:p-7 rounded-2xl bg-slate-800/40 border border-white/10 backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300 hover:bg-slate-800/70 hover:border-brand-secondary/40 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(59,130,246,0.25)] relative overflow-hidden card-glow cursor-pointer">
+                <button type="button" data-level="smk"
+                    class="card level-card group text-left flex flex-col justify-between gap-3 sm:gap-4 p-5 rounded-2xl bg-slate-800/40 border border-white/10 backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300 hover:bg-slate-800/70 hover:border-brand-secondary/40 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_-5px_rgba(59,130,246,0.25)] relative overflow-hidden card-glow cursor-pointer">
                     <div class="flex items-start justify-between gap-4 relative z-10 w-full">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/5 flex items-center justify-center text-3xl sm:text-4xl text-brand-secondary transition-all duration-300 group-hover:bg-gradient-smk group-hover:text-white group-hover:scale-110 group-hover:rotate-[5deg]">
-                            <i class="ph-duotone ph-buildings"></i>
+                        <div
+                            class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 p-1.5 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110">
+                            <img src="assets/logo-smk.png" alt="Logo SMK Darul Ulum"
+                                class="w-full h-full object-contain">
                         </div>
-                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-secondary/10 text-brand-secondary border border-brand-secondary/20">
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-medium bg-brand-secondary/10 text-brand-secondary border border-brand-secondary/20">
                             8 Mapel
                         </span>
                     </div>
                     <div class="relative z-10">
-                        <h3 class="font-heading text-slate-50 text-xl sm:text-2xl font-bold mb-1.5 transition-colors duration-300 group-hover:text-brand-secondary">SMK Darul Ulum</h3>
-                        <p class="text-slate-400 text-xs sm:text-sm mb-4 sm:mb-5">Akses soal Ujian Akhir Semester jenjang Sekolah Menengah Kejuruan.</p>
-                        <span class="text-slate-300 text-sm inline-flex items-center gap-2 font-medium transition-colors duration-300 group-hover:text-white">
-                            Pilih Jenjang <i class="ph-bold ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                        <h3
+                            class="font-heading text-slate-50 text-lg sm:text-xl font-bold mb-1 transition-colors duration-300 group-hover:text-brand-secondary">
+                            SMK Darul Ulum</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mb-3">Akses soal Ujian Akhir Semester jenjang
+                            Sekolah Menengah Kejuruan.</p>
+                        <span
+                            class="text-slate-300 text-sm inline-flex items-center gap-2 font-medium transition-colors duration-300 group-hover:text-white">
+                            Pilih Jenjang <i
+                                class="ph-bold ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
                         </span>
                     </div>
                 </button>
@@ -179,47 +280,43 @@
         </section>
 
         <!-- Class Selection View -->
-        <section id="class-selection" aria-label="Pilihan Kelas" class="hidden flex-1 flex-col items-center">
-            <div class="w-full max-w-3xl mb-5 sm:mb-6">
-                <button type="button" id="back-to-level-button" class="group inline-flex items-center gap-2 py-1 text-slate-400 text-sm font-medium transition-colors duration-200 hover:text-white cursor-pointer">
-                    <i class="ph-bold ph-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i>
-                    <span>Kembali</span>
-                </button>
+        <section id="class-selection" aria-label="Pilihan Kelas" class="hidden flex-1 flex-col items-center justify-center">
+            <div class="w-full max-w-3xl mb-4 sm:mb-5 text-center">
+                <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-100">Pilih Kelas</h2>
+                <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Pilih tingkatan kelas untuk menampilkan daftar mata pelajaran ujian.</p>
             </div>
-            <div id="class-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full max-w-3xl"></div>
+            <div id="class-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full max-w-3xl"></div>
         </section>
 
         <!-- Subjects View -->
         <section id="subjects-section" aria-label="Daftar Mata Pelajaran" class="hidden flex-1 flex-col">
-            <div class="flex items-center mb-5 sm:mb-6">
-                <button type="button" id="back-button" class="group inline-flex items-center gap-2 py-1 text-slate-400 text-sm font-medium transition-colors duration-200 hover:text-white cursor-pointer">
-                    <i class="ph-bold ph-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i>
-                    <span>Kembali</span>
-                </button>
-            </div>
-
             <!-- Subjects Grid (rendered dynamically by script.js) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6" id="subjects-grid"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4" id="subjects-grid"></div>
         </section>
 
         <noscript>
-            <div class="mt-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-center text-sm">
+            <div
+                class="mt-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-center text-sm">
                 Aktifkan JavaScript di browser Anda untuk memilih jenjang dan menampilkan daftar mata pelajaran.
             </div>
         </noscript>
 
         <!-- Footer -->
-        <footer class="text-center mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-white/10 text-slate-400 text-xs sm:text-sm">
+        <footer
+            class="text-center mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 text-slate-400 text-xs sm:text-sm">
             <p>&copy; 2026 SMK &amp; SMPS Plus Darul Ulum. All rights reserved.</p>
         </footer>
     </main>
 
     <!-- Toast Notification -->
-    <div id="toast" role="status" aria-live="polite" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 w-[calc(100%-2rem)] sm:w-auto max-w-md px-4 sm:px-5 py-3 rounded-full bg-slate-800/95 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md flex items-center justify-center sm:justify-start gap-2.5 transition-all duration-300">
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 w-[calc(100%-2rem)] sm:w-auto max-w-md px-4 sm:px-5 py-3 rounded-full bg-slate-800/95 border border-white/15 text-slate-100 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md flex items-center justify-center sm:justify-start gap-2.5 transition-all duration-300">
         <i class="ph-fill ph-info text-brand-secondary text-lg shrink-0"></i>
         <span id="toast-message" class="truncate sm:whitespace-normal"></span>
     </div>
 
+    <script src="config.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
