@@ -426,19 +426,20 @@ document.addEventListener('DOMContentLoaded', () => {
             .then((res) => res.json())
             .then((json) => {
                 if (!json.ok || !Array.isArray(json.data)) return;
+                const grouped = {};
                 for (const row of json.data) {
-                    const list = PORTAL_DATA[row.jenjang]?.classes[row.kelas];
-                    if (!list) continue;
-                    const target = list.find((s) => s.name.toUpperCase() === row.mapel.toUpperCase());
-                    if (target && row.url) {
-                        target.url = row.url;
-                    } else if (!target) {
-                        list.push({
-                            name: row.mapel,
-                            icon: row.ikon || 'ph-book-open-text',
-                            url: row.url || '#',
-                        });
-                    }
+                    if (!PORTAL_DATA[row.jenjang]?.classes[row.kelas]) continue;
+                    const key = `${row.jenjang}|${row.kelas}`;
+                    if (!grouped[key]) grouped[key] = [];
+                    grouped[key].push({
+                        name: row.mapel,
+                        icon: row.ikon || 'ph-book-open-text',
+                        url: row.url || '#',
+                    });
+                }
+                for (const [key, subjects] of Object.entries(grouped)) {
+                    const [jenjang, kelas] = key.split('|');
+                    PORTAL_DATA[jenjang].classes[kelas] = subjects;
                 }
                 if (currentLevelKey && currentClassNumber) {
                     showSubjects(currentLevelKey, currentClassNumber, false);
