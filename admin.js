@@ -157,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateTabStyles();
         const level = PORTAL_DATA[activeLevel];
         const subjects = level?.classes[activeClass] || [];
+        subjects.sort((a, b) => a.name.localeCompare(b.name, 'id'));
         activeSchoolLabel.textContent = level?.name || '';
         activeClassLabel.textContent = `Kelas ${activeClass}`;
 
