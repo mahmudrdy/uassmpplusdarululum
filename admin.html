@@ -81,35 +81,40 @@
 
 <body class="bg-slate-950 text-slate-50 font-sans min-h-screen overflow-x-hidden relative selection:bg-brand selection:text-white">
     <!-- Login View -->
-    <section id="login-view" class="min-h-screen flex items-center justify-center px-4 relative">
-        <div class="w-full max-w-sm rounded-2xl bg-slate-900/75 border border-white/10 backdrop-blur-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)] overflow-hidden relative">
+    <section id="login-view" class="min-h-screen flex items-center justify-center px-4 py-8 relative overflow-hidden">
+        <div class="absolute w-72 h-72 rounded-full bg-brand/15 blur-[90px] pointer-events-none"></div>
+        <div class="w-full max-w-[380px] rounded-2xl bg-slate-900/65 border border-white/15 backdrop-blur-2xl shadow-[0_24px_80px_-15px_rgba(0,0,0,0.8),0_0_40px_-15px_rgba(16,185,129,0.2)] overflow-hidden relative">
             <div class="h-1 w-full bg-gradient-to-r from-brand via-brand-secondary to-brand-tertiary"></div>
-            <div class="p-6 sm:p-8">
-                <div class="flex flex-col items-center text-center mb-6">
-                    <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 p-2.5 flex items-center justify-center mb-4 shadow-inner">
+            <div class="p-7 sm:p-8">
+                <div class="flex flex-col items-center text-center mb-7">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-white/10 to-white/[0.02] border border-white/15 p-2.5 flex items-center justify-center mb-4 shadow-lg">
                         <img src="assets/logo-yayasan.png" alt="Logo Yayasan Al Khaliliy" class="w-full h-full object-contain drop-shadow-[0_6px_15px_rgba(16,185,129,0.25)]">
                     </div>
-                    <h1 class="font-heading text-xl sm:text-2xl font-bold text-slate-100 tracking-tight">Admin Portal UAS</h1>
+                    <h1 class="font-heading text-2xl font-bold text-slate-100 tracking-tight">Admin Portal UAS</h1>
                     <p class="text-slate-400 text-xs sm:text-sm mt-1">SMK &amp; SMPS Plus Darul Ulum 2026</p>
                 </div>
-                <form id="login-form" class="space-y-4">
+                <form id="login-form" class="space-y-5">
                     <div>
-                        <label for="pin-input" class="block text-xs font-medium text-slate-300 mb-1.5">PIN Administrator</label>
+                        <label for="pin-input" class="block text-xs font-medium text-slate-300 mb-2">PIN Administrator</label>
                         <div class="relative">
                             <i class="ph-bold ph-lock-simple absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
                             <input id="pin-input" type="password" inputmode="numeric" autocomplete="current-password" required
                                 placeholder="Masukkan PIN..."
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-all">
+                                class="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm tracking-wider focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-all">
+                            <button type="button" id="toggle-pin-btn" title="Tampilkan/Sembunyikan PIN"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer p-1">
+                                <i id="toggle-pin-icon" class="ph-bold ph-eye text-base"></i>
+                            </button>
                         </div>
-                        <p id="login-error" class="hidden mt-1.5 text-xs text-rose-400 font-medium"></p>
+                        <p id="login-error" class="hidden mt-2 text-xs text-rose-400 font-medium"></p>
                     </div>
                     <button type="submit" id="login-submit-btn"
-                        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand to-brand-secondary text-white font-semibold text-sm shadow-lg shadow-brand/25 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2">
+                        class="group w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand to-brand-secondary text-white font-semibold text-sm shadow-lg shadow-brand/25 hover:shadow-brand/40 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2">
                         <span>Masuk ke Dashboard</span>
-                        <i class="ph-bold ph-arrow-right"></i>
+                        <i class="ph-bold ph-arrow-right transition-transform duration-200 group-hover:translate-x-0.5"></i>
                     </button>
                 </form>
-                <div class="mt-5 pt-4 border-t border-white/10 text-center">
+                <div class="mt-6 pt-4 border-t border-white/10 text-center">
                     <a href="index.html" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors">
                         <i class="ph-bold ph-arrow-left"></i>
                         <span>Kembali ke Portal Siswa</span>

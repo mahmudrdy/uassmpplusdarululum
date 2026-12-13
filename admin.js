@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const editorView = document.getElementById('editor-view');
     const loginForm = document.getElementById('login-form');
     const pinInput = document.getElementById('pin-input');
+    const togglePinBtn = document.getElementById('toggle-pin-btn');
+    const togglePinIcon = document.getElementById('toggle-pin-icon');
     const loginError = document.getElementById('login-error');
     const loginSubmitBtn = document.getElementById('login-submit-btn');
     const logoutBtn = document.getElementById('logout-btn');
@@ -411,6 +413,14 @@ document.addEventListener('DOMContentLoaded', () => {
         editorView.classList.remove('hidden');
         editorView.classList.add('flex');
         loadFromSpreadsheet(true);
+    }
+
+    if (togglePinBtn) {
+        togglePinBtn.addEventListener('click', () => {
+            const isHidden = pinInput.type === 'password';
+            pinInput.type = isHidden ? 'text' : 'password';
+            togglePinIcon.className = isHidden ? 'ph-bold ph-eye-slash text-base' : 'ph-bold ph-eye text-base';
+        });
     }
 
     loginForm.addEventListener('submit', async (e) => {
