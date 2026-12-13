@@ -24,15 +24,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const openSidebarBtn = document.getElementById('open-sidebar-btn');
     const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
-    // Modal Tambah Mapel
-    const addSubjectModal = document.getElementById('add-subject-modal');
+    // Modal Tambah / Edit Mapel
+    const subjectModal = document.getElementById('subject-modal');
+    const subjectModalTitle = document.getElementById('subject-modal-title');
     const openAddModalBtn = document.getElementById('open-add-modal-btn');
     const closeModalBtn = document.getElementById('close-modal-btn');
     const cancelModalBtn = document.getElementById('cancel-modal-btn');
-    const addSubjectForm = document.getElementById('add-subject-form');
-    const newSubjectName = document.getElementById('new-subject-name');
-    const newSubjectIcon = document.getElementById('new-subject-icon');
-    const newSubjectUrl = document.getElementById('new-subject-url');
+    const subjectForm = document.getElementById('subject-form');
+    const subjectNameInput = document.getElementById('subject-name-input');
+    const subjectIconInput = document.getElementById('subject-icon-input');
+    const subjectUrlInput = document.getElementById('subject-url-input');
+    const subjectSubmitBtn = document.getElementById('subject-submit-btn');
 
     const toastEl = document.getElementById('toast');
     const toastMessageEl = document.getElementById('toast-message');
@@ -48,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const THEME_KEY = 'portal_uas_theme';
     let activeLevel = 'smp';
     let activeClass = '1';
+    let editingIndex = null;
     let toastTimer = null;
 
     function applyTheme(theme) {
@@ -95,16 +98,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function toggleAddModal(open) {
-        if (open) {
-            addSubjectModal.classList.remove('hidden');
-            addSubjectModal.classList.add('flex');
-            newSubjectName.focus();
+    function openSubjectModal(index = null) {
+        editingIndex = index;
+        if (index !== null) {
+            const subject = PORTAL_DATA[activeLevel]?.classes[activeClass]?.[index];
+            if (!subject) return;
+            subjectModalTitle.textContent = 'Edit Mata Pelajaran';
+            subjectSubmitBtn.textContent = 'Simpan';
+            subjectNameInput.value = subject.name;
+            subjectIconInput.value = subject.icon || 'ph-book-open-text';
+            subjectUrlInput.value = subject.url && subject.url !== '#' ? subject.url : '';
         } else {
-            addSubjectModal.classList.add('hidden');
-            addSubjectModal.classList.remove('flex');
-            addSubjectForm.reset();
+            subjectModalTitle.textContent = 'Tambah Mata Pelajaran';
+            subjectSubmitBtn.textContent = 'Tambahkan';
+            subjectForm.reset();
         }
+        subjectModal.classList.remove('hidden');
+        subjectModal.classList.add('flex');
+        subjectNameInput.focus();
+    }
+
+    function closeSubjectModal() {
+        editingIndex = null;
+        subjectModal.classList.add('hidden');
+        subjectModal.classList.remove('flex');
+        subjectForm.reset();
     }
 
     function updateTabStyles() {
@@ -124,13 +142,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateStats() {
-        const inputs = subjectsList.querySelectorAll('.subject-url-input');
-        const total = inputs.length;
+        const subjects = PORTAL_DATA[activeLevel]?.classes[activeClass] || [];
+        const total = subjects.length;
         let active = 0;
-        inputs.forEach((input) => {
-            const val = input.value.trim();
-            if (val.length > 0 && val !== '#') active++;
-        });
+        for (const subject of subjects) {
+            if (subject.url && subject.url !== '#') active++;
+        }
         statTotal.textContent = String(total);
         statActive.textContent = String(active);
         statEmpty.textContent = String(total - active);
@@ -170,28 +187,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Status
             const tdStatus = document.createElement('td');
-            tdStatus.className = 'py-3 px-4 hidden sm:table-cell';
+            tdStatus.className = 'py-3 px-2.5 sm:px-4';
             const statusBadge = document.createElement('span');
             statusBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium ${isFilled ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'}`;
             statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isFilled ? 'bg-emerald-400' : 'bg-amber-400'}"></span>${isFilled ? 'Aktif' : 'Kosong'}`;
             tdStatus.appendChild(statusBadge);
-
-            // Input URL
-            const tdInput = document.createElement('td');
-            tdInput.className = 'py-3 px-2.5 sm:px-4';
-            const input = document.createElement('input');
-            input.type = 'url';
-            input.dataset.index = String(index);
-            input.value = isFilled ? subject.url : '';
-            input.placeholder = 'https://forms.gle/...';
-            input.className = 'subject-url-input w-full px-3 py-1.5 rounded-lg bg-slate-950/70 border border-white/10 text-slate-100 text-xs sm:text-sm focus:outline-none focus:border-brand transition-colors';
-            tdInput.appendChild(input);
 
             // Action
             const tdAction = document.createElement('td');
             tdAction.className = 'py-3 px-2.5 sm:px-4 text-center';
             const actionWrap = document.createElement('div');
             actionWrap.className = 'inline-flex items-center justify-center gap-1.5';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.title = `Edit ${subject.name}`;
+            editBtn.className = 'inline-flex items-center justify-center p-2 rounded-lg bg-brand-secondary/10 border border-brand-secondary/20 text-brand-secondary hover:bg-brand-secondary/20 transition-colors cursor-pointer';
+            editBtn.innerHTML = '<i class="ph-bold ph-pencil-simple text-sm"></i>';
+            editBtn.addEventListener('click', () => openSubjectModal(index));
 
             const testLink = document.createElement('a');
             testLink.href = isFilled ? subject.url : '#';
@@ -208,20 +221,10 @@ document.addEventListener('DOMContentLoaded', () => {
             deleteBtn.innerHTML = '<i class="ph-bold ph-trash text-sm"></i>';
             deleteBtn.addEventListener('click', () => deleteSubject(index));
 
-            actionWrap.append(testLink, deleteBtn);
+            actionWrap.append(editBtn, testLink, deleteBtn);
             tdAction.appendChild(actionWrap);
 
-            input.addEventListener('input', () => {
-                const val = input.value.trim();
-                const valid = val.length > 0 && val !== '#';
-                statusBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium ${valid ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'}`;
-                statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${valid ? 'bg-emerald-400' : 'bg-amber-400'}"></span>${valid ? 'Aktif' : 'Kosong'}`;
-                testLink.href = valid ? val : '#';
-                testLink.className = `inline-flex items-center justify-center p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-colors ${valid ? '' : 'opacity-35 pointer-events-none'}`;
-                updateStats();
-            });
-
-            tr.append(tdNo, tdName, tdStatus, tdInput, tdAction);
+            tr.append(tdNo, tdName, tdStatus, tdAction);
             return tr;
         });
 
@@ -298,20 +301,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const pin = sessionStorage.getItem(SESSION_PIN_KEY) || '';
         const subjects = PORTAL_DATA[activeLevel]?.classes[activeClass] || [];
-        const inputs = subjectsList.querySelectorAll('.subject-url-input');
 
-        const items = Array.from(inputs).map((input) => {
-            const subject = subjects[Number(input.dataset.index)];
-            const url = input.value.trim() || '#';
-            subject.url = url;
-            return {
-                jenjang: activeLevel,
-                kelas: activeClass,
-                mapel: subject.name,
-                ikon: subject.icon,
-                url,
-            };
-        });
+        const items = subjects.map((subject) => ({
+            jenjang: activeLevel,
+            kelas: activeClass,
+            mapel: subject.name,
+            oldMapel: subject.oldMapel || subject.name,
+            ikon: subject.icon,
+            url: subject.url || '#',
+        }));
 
         saveBtn.disabled = true;
         saveBtn.classList.add('opacity-60');
@@ -328,6 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!json.ok) {
                 throw new Error(json.error || 'Gagal menyimpan.');
             }
+            subjects.forEach((s) => delete s.oldMapel);
             showSavePopup('success', 'Berhasil Disimpan!', `${json.updated} mata pelajaran berhasil disimpan ke Google Sheets.`);
         } catch (err) {
             if (err instanceof TypeError) {
@@ -487,11 +486,11 @@ document.addEventListener('DOMContentLoaded', () => {
     closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
     sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
 
-    openAddModalBtn.addEventListener('click', () => toggleAddModal(true));
-    closeModalBtn.addEventListener('click', () => toggleAddModal(false));
-    cancelModalBtn.addEventListener('click', () => toggleAddModal(false));
-    addSubjectModal.addEventListener('click', (e) => {
-        if (e.target === addSubjectModal) toggleAddModal(false);
+    openAddModalBtn.addEventListener('click', () => openSubjectModal(null));
+    closeModalBtn.addEventListener('click', closeSubjectModal);
+    cancelModalBtn.addEventListener('click', closeSubjectModal);
+    subjectModal.addEventListener('click', (e) => {
+        if (e.target === subjectModal) closeSubjectModal();
     });
     savePopupCloseBtn.addEventListener('click', closeSavePopup);
     savePopupModal.addEventListener('click', (e) => {
@@ -501,31 +500,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            toggleAddModal(false);
+            closeSubjectModal();
             toggleSidebar(false);
             if (!savePopupCloseBtn.classList.contains('hidden')) closeSavePopup();
         }
     });
 
-    addSubjectForm.addEventListener('submit', (e) => {
+    subjectForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = newSubjectName.value.trim().toUpperCase();
-        const icon = newSubjectIcon.value;
-        const url = newSubjectUrl.value.trim() || '#';
+        const name = subjectNameInput.value.trim().toUpperCase();
+        const icon = subjectIconInput.value;
+        const url = subjectUrlInput.value.trim() || '#';
         if (!name) return;
 
         const list = PORTAL_DATA[activeLevel]?.classes[activeClass];
         if (!list) return;
 
-        if (list.some((s) => s.name.toUpperCase() === name)) {
+        const duplicate = list.some((s, idx) => s.name.toUpperCase() === name && idx !== editingIndex);
+        if (duplicate) {
             showToast(`Mata pelajaran ${name} sudah ada di kelas ini.`);
             return;
         }
 
-        list.push({ name, icon, url });
-        toggleAddModal(false);
-        renderSubjectsEditor();
-        showToast(`${name} ditambahkan. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`);
+        if (editingIndex !== null && list[editingIndex]) {
+            const existing = list[editingIndex];
+            if (existing.name.toUpperCase() !== name && !existing.oldMapel) {
+                existing.oldMapel = existing.name;
+            }
+            existing.name = name;
+            existing.icon = icon;
+            existing.url = url;
+            closeSubjectModal();
+            renderSubjectsEditor();
+            showToast(`${name} diperbarui. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`);
+        } else {
+            list.push({ name, icon, url });
+            closeSubjectModal();
+            renderSubjectsEditor();
+            showToast(`${name} ditambahkan. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`);
+        }
     });
 
     reloadBtn.addEventListener('click', () => loadFromSpreadsheet(false));

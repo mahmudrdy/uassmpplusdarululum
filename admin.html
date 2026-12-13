@@ -251,10 +251,9 @@
                             <thead>
                                 <tr class="border-b border-white/10 bg-slate-950/40 text-[11px] uppercase tracking-wider text-slate-400">
                                     <th class="py-3 px-2.5 sm:px-4 w-10 sm:w-12">No</th>
-                                    <th class="py-3 px-2.5 sm:px-4 min-w-[120px] sm:min-w-[160px]">Mata Pelajaran</th>
-                                    <th class="py-3 px-2.5 sm:px-4 w-28 hidden sm:table-cell">Status</th>
-                                    <th class="py-3 px-2.5 sm:px-4 min-w-[160px] sm:min-w-[220px]">Link Google Forms</th>
-                                    <th class="py-3 px-2.5 sm:px-4 w-20 sm:w-24 text-center">Aksi</th>
+                                    <th class="py-3 px-2.5 sm:px-4">Mata Pelajaran</th>
+                                    <th class="py-3 px-2.5 sm:px-4 w-28">Status</th>
+                                    <th class="py-3 px-2.5 sm:px-4 w-28 sm:w-32 text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-subjects-list" class="divide-y divide-white/5 text-sm"></tbody>
@@ -279,24 +278,24 @@
         </div>
     </div>
 
-    <!-- Modal Tambah Mata Pelajaran -->
-    <div id="add-subject-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <!-- Modal Tambah / Edit Mata Pelajaran -->
+    <div id="subject-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
         <div class="w-full max-w-md rounded-xl bg-slate-900 border border-white/10 shadow-2xl overflow-hidden">
             <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-                <h3 class="font-heading text-base sm:text-lg font-bold text-slate-100">Tambah Mata Pelajaran</h3>
+                <h3 id="subject-modal-title" class="font-heading text-base sm:text-lg font-bold text-slate-100">Tambah Mata Pelajaran</h3>
                 <button type="button" id="close-modal-btn" class="text-slate-400 hover:text-white p-1 cursor-pointer">
                     <i class="ph-bold ph-x text-lg"></i>
                 </button>
             </div>
-            <form id="add-subject-form" class="p-5 space-y-4">
+            <form id="subject-form" class="p-5 space-y-4">
                 <div>
-                    <label for="new-subject-name" class="block text-xs font-medium text-slate-300 mb-1.5">Nama Mata Pelajaran</label>
-                    <input id="new-subject-name" type="text" required placeholder="Contoh: SEJARAH"
+                    <label for="subject-name-input" class="block text-xs font-medium text-slate-300 mb-1.5">Nama Mata Pelajaran</label>
+                    <input id="subject-name-input" type="text" required placeholder="Contoh: SEJARAH"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand">
                 </div>
                 <div>
-                    <label for="new-subject-icon" class="block text-xs font-medium text-slate-300 mb-1.5">Pilih Ikon</label>
-                    <select id="new-subject-icon"
+                    <label for="subject-icon-input" class="block text-xs font-medium text-slate-300 mb-1.5">Pilih Ikon</label>
+                    <select id="subject-icon-input"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand">
                         <option value="ph-book-open-text">Buku / Bahasa</option>
                         <option value="ph-calculator">Kalkulator / Matematika</option>
@@ -311,8 +310,8 @@
                     </select>
                 </div>
                 <div>
-                    <label for="new-subject-url" class="block text-xs font-medium text-slate-300 mb-1.5">Link Google Forms (Opsional)</label>
-                    <input id="new-subject-url" type="url" placeholder="https://forms.gle/..."
+                    <label for="subject-url-input" class="block text-xs font-medium text-slate-300 mb-1.5">Link Google Forms (Opsional)</label>
+                    <input id="subject-url-input" type="url" placeholder="https://forms.gle/..."
                         class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-slate-100 text-sm focus:outline-none focus:border-brand">
                 </div>
                 <div class="pt-2 flex items-center justify-end gap-2">
@@ -320,9 +319,9 @@
                         class="px-4 py-2 rounded-xl bg-white/5 text-slate-300 text-xs sm:text-sm font-medium hover:bg-white/10 cursor-pointer">
                         Batal
                     </button>
-                    <button type="submit"
+                    <button type="submit" id="subject-submit-btn"
                         class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand to-brand-secondary text-white text-xs sm:text-sm font-semibold hover:opacity-95 cursor-pointer">
-                        Tambahkan
+                        Simpan
                     </button>
                 </div>
             </form>
