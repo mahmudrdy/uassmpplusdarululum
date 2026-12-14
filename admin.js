@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const subjectUrlInput = document.getElementById('subject-url-input');
     const subjectStartInput = document.getElementById('subject-start-input');
     const subjectEndInput = document.getElementById('subject-end-input');
+    const subjectApplyAllCheckbox = document.getElementById('subject-apply-all-classes');
     const subjectSubmitBtn = document.getElementById('subject-submit-btn');
 
     const toastEl = document.getElementById('toast');
@@ -53,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeLevel = 'smp';
     let activeClass = '1';
     let editingIndex = null;
+    const dirtyClasses = new Set();
     let toastTimer = null;
 
     function applyTheme(theme) {
@@ -112,10 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
             subjectUrlInput.value = subject.url && subject.url !== '#' ? subject.url : '';
             subjectStartInput.value = subject.mulai || '';
             subjectEndInput.value = subject.selesai || '';
+            if (subjectApplyAllCheckbox) subjectApplyAllCheckbox.checked = false;
         } else {
             subjectModalTitle.textContent = 'Tambah Mata Pelajaran';
             subjectSubmitBtn.textContent = 'Tambahkan';
             subjectForm.reset();
+            if (subjectApplyAllCheckbox) subjectApplyAllCheckbox.checked = false;
         }
         subjectModal.classList.remove('hidden');
         subjectModal.classList.add('flex');
@@ -319,18 +323,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const pin = sessionStorage.getItem(SESSION_PIN_KEY) || '';
-        const subjects = PORTAL_DATA[activeLevel]?.classes[activeClass] || [];
+        const classesToSave = new Set([activeClass, ...dirtyClasses]);
+        const items = [];
 
-        const items = subjects.map((subject) => ({
-            jenjang: activeLevel,
-            kelas: activeClass,
-            mapel: subject.name,
-            oldMapel: subject.oldMapel || subject.name,
-            ikon: subject.icon,
-            url: subject.url || '#',
-            mulai: subject.mulai || '',
-            selesai: subject.selesai || '',
-        }));
+        for (const cls of classesToSave) {
+            const classSubjects = PORTAL_DATA[activeLevel]?.classes[cls] || [];
+            for (const subject of classSubjects) {
+                items.push({
+                    jenjang: activeLevel,
+                    kelas: cls,
+                    mapel: subject.name,
+                    oldMapel: subject.oldMapel || subject.name,
+                    ikon: subject.icon,
+                    url: subject.url || '#',
+                    mulai: subject.mulai || '',
+                    selesai: subject.selesai || '',
+                });
+            }
+        }
 
         saveBtn.disabled = true;
         saveBtn.classList.add('opacity-60');
@@ -347,7 +357,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!json.ok) {
                 throw new Error(json.error || 'Gagal menyimpan.');
             }
-            subjects.forEach((s) => delete s.oldMapel);
+            for (const cls of classesToSave) {
+                (PORTAL_DATA[activeLevel]?.classes[cls] || []).forEach((s) => delete s.oldMapel);
+            }
+            dirtyClasses.clear();
             showSavePopup('success', 'Berhasil Disimpan!', `${json.updated} mata pelajaran berhasil disimpan ke Google Sheets.`);
         } catch (err) {
             if (err instanceof TypeError) {
@@ -560,11 +573,41 @@ document.addEventListener('DOMContentLoaded', () => {
             existing.url = url;
             existing.mulai = mulai;
             existing.selesai = selesai;
+
+            if (subjectApplyAllCheckbox?.checked) {
+                for (const cls of ['1', '2', '3']) {
+                    if (cls === activeClass) continue;
+                    const otherList = PORTAL_DATA[activeLevel]?.classes[cls] || [];
+                    const match = otherList.find((s) => s.name.toUpperCase() === name);
+                    if (match) {
+                        match.mulai = mulai;
+                        match.selesai = selesai;
+                        dirtyClasses.add(cls);
+                    }
+                }
+            }
+
             closeSubjectModal();
             renderSubjectsEditor();
-            showToast(`${name} diperbarui. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`);
+            showToast(
+                subjectApplyAllCheckbox?.checked
+                    ? `Jadwal ${name} diterapkan ke semua kelas. Klik Simpan Perubahan.`
+                    : `${name} diperbarui. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`
+            );
         } else {
             list.push({ name, icon, url, mulai, selesai });
+            if (subjectApplyAllCheckbox?.checked) {
+                for (const cls of ['1', '2', '3']) {
+                    if (cls === activeClass) continue;
+                    const otherList = PORTAL_DATA[activeLevel]?.classes[cls] || [];
+                    const match = otherList.find((s) => s.name.toUpperCase() === name);
+                    if (match) {
+                        match.mulai = mulai;
+                        match.selesai = selesai;
+                        dirtyClasses.add(cls);
+                    }
+                }
+            }
             closeSubjectModal();
             renderSubjectsEditor();
             showToast(`${name} ditambahkan. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`);
