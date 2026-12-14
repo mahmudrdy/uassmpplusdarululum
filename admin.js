@@ -115,11 +115,26 @@ document.addEventListener('DOMContentLoaded', () => {
             subjectNameInput.value = subject.name;
             subjectIconInput.value = subject.icon || 'ph-book-open-text';
             subjectUrlInput.value = subject.url && subject.url !== '#' ? subject.url : '';
-            const [startDate, startTime] = (subject.mulai || '').split('T');
-            const [endDate, endTime] = (subject.selesai || '').split('T');
-            subjectDateInput.value = startDate || endDate || '';
-            subjectStartTimeInput.value = startTime ? startTime.slice(0, 5) : '';
-            subjectEndTimeInput.value = endTime ? endTime.slice(0, 5) : '';
+            const parseSchedule = (val) => {
+                if (!val) return { date: '', time: '' };
+                if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(val)) {
+                    const [d, t] = val.split('T');
+                    return { date: d, time: t.slice(0, 5) };
+                }
+                const parsed = new Date(val);
+                if (Number.isNaN(parsed.getTime())) return { date: '', time: '' };
+                const yyyy = parsed.getFullYear();
+                const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+                const dd = String(parsed.getDate()).padStart(2, '0');
+                const hh = String(parsed.getHours()).padStart(2, '0');
+                const min = String(parsed.getMinutes()).padStart(2, '0');
+                return { date: `${yyyy}-${mm}-${dd}`, time: `${hh}:${min}` };
+            };
+            const startParsed = parseSchedule(subject.mulai);
+            const endParsed = parseSchedule(subject.selesai);
+            subjectDateInput.value = startParsed.date || endParsed.date || '';
+            subjectStartTimeInput.value = startParsed.time;
+            subjectEndTimeInput.value = endParsed.time;
             if (subjectApplyAllCheckbox) subjectApplyAllCheckbox.checked = false;
         } else {
             subjectModalTitle.textContent = 'Tambah Mata Pelajaran';
