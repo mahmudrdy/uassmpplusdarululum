@@ -34,8 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const subjectNameInput = document.getElementById('subject-name-input');
     const subjectIconInput = document.getElementById('subject-icon-input');
     const subjectUrlInput = document.getElementById('subject-url-input');
-    const subjectStartInput = document.getElementById('subject-start-input');
-    const subjectEndInput = document.getElementById('subject-end-input');
+    const subjectDateInput = document.getElementById('subject-date-input');
+    const subjectStartTimeInput = document.getElementById('subject-start-time-input');
+    const subjectEndTimeInput = document.getElementById('subject-end-time-input');
+    const presetTodayBtn = document.getElementById('preset-today-btn');
+    const clearScheduleBtn = document.getElementById('clear-schedule-btn');
     const subjectApplyAllCheckbox = document.getElementById('subject-apply-all-classes');
     const subjectSubmitBtn = document.getElementById('subject-submit-btn');
 
@@ -112,8 +115,11 @@ document.addEventListener('DOMContentLoaded', () => {
             subjectNameInput.value = subject.name;
             subjectIconInput.value = subject.icon || 'ph-book-open-text';
             subjectUrlInput.value = subject.url && subject.url !== '#' ? subject.url : '';
-            subjectStartInput.value = subject.mulai || '';
-            subjectEndInput.value = subject.selesai || '';
+            const [startDate, startTime] = (subject.mulai || '').split('T');
+            const [endDate, endTime] = (subject.selesai || '').split('T');
+            subjectDateInput.value = startDate || endDate || '';
+            subjectStartTimeInput.value = startTime ? startTime.slice(0, 5) : '';
+            subjectEndTimeInput.value = endTime ? endTime.slice(0, 5) : '';
             if (subjectApplyAllCheckbox) subjectApplyAllCheckbox.checked = false;
         } else {
             subjectModalTitle.textContent = 'Tambah Mata Pelajaran';
@@ -540,13 +546,41 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    if (presetTodayBtn) {
+        presetTodayBtn.addEventListener('click', () => {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            subjectDateInput.value = `${yyyy}-${mm}-${dd}`;
+        });
+    }
+
+    document.querySelectorAll('.preset-time-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            subjectStartTimeInput.value = btn.dataset.start;
+            subjectEndTimeInput.value = btn.dataset.end;
+        });
+    });
+
+    if (clearScheduleBtn) {
+        clearScheduleBtn.addEventListener('click', () => {
+            subjectDateInput.value = '';
+            subjectStartTimeInput.value = '';
+            subjectEndTimeInput.value = '';
+        });
+    }
+
     subjectForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = subjectNameInput.value.trim().toUpperCase();
         const icon = subjectIconInput.value;
         const url = subjectUrlInput.value.trim() || '#';
-        const mulai = subjectStartInput.value;
-        const selesai = subjectEndInput.value;
+        const dateVal = subjectDateInput.value;
+        const startTimeVal = subjectStartTimeInput.value;
+        const endTimeVal = subjectEndTimeInput.value;
+        const mulai = dateVal ? `${dateVal}T${startTimeVal || '00:00'}` : '';
+        const selesai = dateVal ? `${dateVal}T${endTimeVal || '23:59'}` : '';
         if (!name) return;
 
         if (mulai && selesai && selesai < mulai) {
