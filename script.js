@@ -387,6 +387,20 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    /** Mengecek apakah mata pelajaran sedang berada dalam rentang jadwal ujian. */
+    function isSubjectScheduledNow(subject) {
+        const now = new Date();
+        if (subject.mulai) {
+            const start = new Date(subject.mulai);
+            if (!Number.isNaN(start.getTime()) && now < start) return false;
+        }
+        if (subject.selesai) {
+            const end = new Date(subject.selesai);
+            if (!Number.isNaN(end.getTime()) && now > end) return false;
+        }
+        return true;
+    }
+
     /** Menampilkan daftar mata pelajaran sesuai jenjang dan kelas yang dipilih. */
     function showSubjects(levelKey, classNumber, updateHash = true) {
         const level = PORTAL_DATA[levelKey];
@@ -410,10 +424,19 @@ document.addEventListener('DOMContentLoaded', () => {
         document.title = `Portal UAS ${level.subtitle} - Kelas ${classNumber}`;
         updateSchoolHeader(level);
 
-        const sortedSubjects = [...subjects].sort((a, b) => a.name.localeCompare(b.name, 'id'));
-        subjectsGrid.replaceChildren(
-            ...sortedSubjects.map((subject) => createSubjectCard(subject, level, classNumber))
-        );
+        const activeSubjects = subjects.filter(isSubjectScheduledNow);
+        const sortedSubjects = [...activeSubjects].sort((a, b) => a.name.localeCompare(b.name, 'id'));
+
+        if (sortedSubjects.length === 0) {
+            const emptyBox = document.createElement('div');
+            emptyBox.className = 'col-span-full text-center py-10 px-4 rounded-2xl bg-slate-800/40 border border-white/10 text-slate-400 text-sm';
+            emptyBox.textContent = 'Belum ada jadwal ujian yang sedang berlangsung untuk kelas ini.';
+            subjectsGrid.replaceChildren(emptyBox);
+        } else {
+            subjectsGrid.replaceChildren(
+                ...sortedSubjects.map((subject) => createSubjectCard(subject, level, classNumber))
+            );
+        }
 
         const targetHash = `#${levelKey}-${classNumber}`;
         if (updateHash && window.location.hash !== targetHash) {
@@ -466,6 +489,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         name: row.mapel,
                         icon: row.ikon || 'ph-book-open-text',
                         url: row.url || '#',
+                        mulai: row.mulai || '',
+                        selesai: row.selesai || '',
                     });
                 }
                 for (const [key, subjects] of Object.entries(grouped)) {

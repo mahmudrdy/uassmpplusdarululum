@@ -34,6 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const subjectNameInput = document.getElementById('subject-name-input');
     const subjectIconInput = document.getElementById('subject-icon-input');
     const subjectUrlInput = document.getElementById('subject-url-input');
+    const subjectStartInput = document.getElementById('subject-start-input');
+    const subjectEndInput = document.getElementById('subject-end-input');
     const subjectSubmitBtn = document.getElementById('subject-submit-btn');
 
     const toastEl = document.getElementById('toast');
@@ -108,6 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
             subjectNameInput.value = subject.name;
             subjectIconInput.value = subject.icon || 'ph-book-open-text';
             subjectUrlInput.value = subject.url && subject.url !== '#' ? subject.url : '';
+            subjectStartInput.value = subject.mulai || '';
+            subjectEndInput.value = subject.selesai || '';
         } else {
             subjectModalTitle.textContent = 'Tambah Mata Pelajaran';
             subjectSubmitBtn.textContent = 'Tambahkan';
@@ -181,9 +185,20 @@ document.addEventListener('DOMContentLoaded', () => {
             iconBox.className = 'w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-base text-brand shrink-0';
             iconBox.innerHTML = `<i class="ph-duotone ${subject.icon}"></i>`;
             const nameText = document.createElement('span');
-            nameText.className = 'font-heading font-semibold text-slate-100 text-xs sm:text-sm';
+            nameText.className = 'font-heading font-semibold text-slate-100 text-xs sm:text-sm block';
             nameText.textContent = subject.name;
-            nameWrap.append(iconBox, nameText);
+
+            const nameInfo = document.createElement('div');
+            nameInfo.appendChild(nameText);
+            if (subject.mulai || subject.selesai) {
+                const schedText = document.createElement('span');
+                schedText.className = 'text-[10px] sm:text-[11px] text-slate-400 block';
+                const formatShort = (val) => val ? val.replace('T', ' ').slice(5, 16) : '...';
+                schedText.textContent = `Jadwal: ${formatShort(subject.mulai)} - ${formatShort(subject.selesai)}`;
+                nameInfo.appendChild(schedText);
+            }
+
+            nameWrap.append(iconBox, nameInfo);
             tdName.appendChild(nameWrap);
 
             // Status
@@ -257,6 +272,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     name: row.mapel,
                     icon: row.ikon || 'ph-book-open-text',
                     url: row.url || '#',
+                    mulai: row.mulai || '',
+                    selesai: row.selesai || '',
                 });
             }
             for (const [key, subjects] of Object.entries(grouped)) {
@@ -311,6 +328,8 @@ document.addEventListener('DOMContentLoaded', () => {
             oldMapel: subject.oldMapel || subject.name,
             ikon: subject.icon,
             url: subject.url || '#',
+            mulai: subject.mulai || '',
+            selesai: subject.selesai || '',
         }));
 
         saveBtn.disabled = true;
@@ -513,7 +532,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = subjectNameInput.value.trim().toUpperCase();
         const icon = subjectIconInput.value;
         const url = subjectUrlInput.value.trim() || '#';
+        const mulai = subjectStartInput.value;
+        const selesai = subjectEndInput.value;
         if (!name) return;
+
+        if (mulai && selesai && selesai < mulai) {
+            showToast('Waktu selesai ujian tidak boleh lebih awal dari waktu mulai.');
+            return;
+        }
 
         const list = PORTAL_DATA[activeLevel]?.classes[activeClass];
         if (!list) return;
@@ -532,11 +558,13 @@ document.addEventListener('DOMContentLoaded', () => {
             existing.name = name;
             existing.icon = icon;
             existing.url = url;
+            existing.mulai = mulai;
+            existing.selesai = selesai;
             closeSubjectModal();
             renderSubjectsEditor();
             showToast(`${name} diperbarui. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`);
         } else {
-            list.push({ name, icon, url });
+            list.push({ name, icon, url, mulai, selesai });
             closeSubjectModal();
             renderSubjectsEditor();
             showToast(`${name} ditambahkan. Klik Simpan Perubahan untuk menyimpan ke Spreadsheet.`);
