@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         card.className = [
-            'card group flex items-center gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-800/40 border border-white/10',
+            'card group w-full sm:w-[calc(50%-0.5rem)] lg:w-[270px] flex items-center gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-800/40 border border-white/10',
             'backdrop-blur-md opacity-0 translate-y-5 transition-all duration-300',
             'hover:bg-slate-800/70 hover:-translate-y-1 relative overflow-hidden card-glow',
             theme.hoverBorder,
